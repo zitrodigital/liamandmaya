@@ -73,10 +73,10 @@
     }
 
     /* ============================================================
-       SIGNATURE OPENING POUCH / ENVELOPE GATE (3D ANIMATION)
+       SIGNATURE OPENING POUCH / ENVELOPE GATE (3D FLAP ANIMATION)
        ============================================================ */
     #envelope-gate {
-      perspective: 1600px;
+      perspective: 1800px;
       transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
     }
 
@@ -91,20 +91,24 @@
       width: min(92vw, 540px);
       height: min(68vh, 380px);
       transform-style: preserve-3d;
+      cursor: pointer;
       transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .envelope-body {
-      position: absolute;
+      position: relative;
       inset: 0;
+      width: 100%;
+      height: 100%;
       background: linear-gradient(145deg, #1a2f18 0%, #122111 100%);
       border: 1px solid rgba(181, 148, 107, 0.55);
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(0, 0, 0, 0.35);
       border-radius: 6px;
-      overflow: hidden;
+      overflow: visible;
+      transform-style: preserve-3d;
     }
 
-    /* Inner Invitation Card that slides upward when opened */
+    /* Inner Invitation Card that slides upward when flap opens */
     .envelope-card {
       position: absolute;
       left: 6%;
@@ -120,12 +124,12 @@
       justify-content: center;
       text-align: center;
       z-index: 2;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
     .envelope-wrapper.is-open .envelope-card {
-      transform: translateY(-42%);
+      transform: translateY(-44%);
     }
 
     /* Front Pocket Flaps (Left, Right, Bottom) */
@@ -134,6 +138,7 @@
       inset: 0;
       z-index: 3;
       pointer-events: none;
+      border-radius: 6px;
       background:
         linear-gradient(152deg, #182b16 49.5%, rgba(181, 148, 107, 0.35) 50%, transparent 50.5%),
         linear-gradient(208deg, #182b16 49.5%, rgba(181, 148, 107, 0.35) 50%, transparent 50.5%),
@@ -142,40 +147,59 @@
       border-top: 1px solid rgba(181, 148, 107, 0.4);
     }
 
-    /* Top Triangular Flap */
+    /* Top Triangular Flap with realistic hinge & shadow */
     .envelope-flap {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 58%;
-      background: linear-gradient(180deg, #213a1f 0%, #172915 100%);
+      height: 60%;
+      background: linear-gradient(180deg, #254022 0%, #172915 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transform: rotateX(0deg);
-      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
       z-index: 4;
-      border-top: 1px solid rgba(181, 148, 107, 0.6);
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
     }
 
+    /* Subtle gold border line along the triangular flap edge */
+    .envelope-flap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(181, 148, 107, 0.55), transparent 55%, rgba(181, 148, 107, 0.55));
+      clip-path: polygon(0 0, 100% 0, 50% 100%, 0 0, 100% 0, 50% calc(100% - 2px), calc(100% - 2px) 2px, 2px 2px, 50% calc(100% - 2px));
+      pointer-events: none;
+    }
+
+    /* Gentle hover tilt before opening */
+    .envelope-wrapper:not(.is-open):hover .envelope-flap {
+      transform: rotateX(14deg);
+    }
+
+    /* Full flap swing when opened */
     .envelope-wrapper.is-open .envelope-flap {
-      transform: rotateX(180deg);
+      transform: rotateX(172deg);
+      filter: drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.3));
       z-index: 1;
     }
 
     /* Wax Seal Button */
     .wax-seal-btn {
       position: absolute;
-      top: 52%;
+      top: 55%;
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 5;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .envelope-wrapper.is-open .wax-seal-btn {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.75);
+      transform: translate(-50%, -85%) scale(0.75);
       pointer-events: none;
     }
 
@@ -252,7 +276,7 @@
       You Are Cordially Invited
     </p>
 
-    <div id="envelope-wrapper" class="envelope-wrapper">
+    <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open Wedding Invitation Envelope">
       <div class="envelope-body">
         <!-- Inner Card -->
         <div class="envelope-card rounded">
@@ -567,7 +591,7 @@
           WEDDING PARTY
         </h2>
         <p class="mt-3 font-sans text-xs tracking-wideplus text-sage uppercase">
-          The dearest friends and family standing closest to Liam & Maya
+          The dearest friends and family standing closest to Liam &amp; Maya
         </p>
       </div>
 
@@ -851,9 +875,12 @@
             ></textarea>
           </div>
 
+          <p id="rsvp-error" class="hidden text-center text-xs text-amber-300 font-sans"></p>
+
           <button
+            id="rsvp-submit-btn"
             type="submit"
-            class="w-full border border-champagne bg-champagne text-forest-dark hover:bg-transparent hover:text-champagne py-3.5 uppercase tracking-editorial font-medium transition-all duration-300 rounded-sm"
+            class="w-full border border-champagne bg-champagne text-forest-dark hover:bg-transparent hover:text-champagne py-3.5 uppercase tracking-editorial font-medium transition-all duration-300 rounded-sm disabled:opacity-60 disabled:cursor-not-allowed"
           >
             Confirm RSVP
           </button>
@@ -943,6 +970,8 @@
        JAVASCRIPT: ENVELOPE ANIMATION, COUNTDOWN, DYNAMIC GRIDS & RSVP
        ===================================================================== -->
   <script>
+    const RSVP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDjdSZcWQsw9dYsLfCVF-zkzVgUin7xaWlpB_0IQHnVyml201VobDK3oHxT1utcsHVQw/exec";
+
     // 1. SIGNATURE ENVELOPE / POUCH GATE LOGIC
     const envelopeGate = document.getElementById('envelope-gate');
     const envelopeWrapper = document.getElementById('envelope-wrapper');
@@ -951,13 +980,26 @@
     const replayEnvelopeBtn = document.getElementById('replay-envelope-btn');
 
     function openInvitationSequence() {
+      if (envelopeWrapper.classList.contains('is-open')) return;
       envelopeWrapper.classList.add('is-open');
       setTimeout(() => {
         envelopeGate.classList.add('gate-hidden');
-      }, 1350);
+      }, 1450);
     }
 
-    openEnvelopeBtn.addEventListener('click', openInvitationSequence);
+    openEnvelopeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInvitationSequence();
+    });
+
+    envelopeWrapper.addEventListener('click', openInvitationSequence);
+    envelopeWrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openInvitationSequence();
+      }
+    });
+
     skipEnvelopeBtn.addEventListener('click', () => {
       envelopeGate.classList.add('gate-hidden');
     });
@@ -1076,7 +1118,7 @@
       }
     });
 
-    // 6. RSVP MODAL TRIGGER & FORM SUBMISSION HANDLER
+    // 6. RSVP MODAL TRIGGER & GOOGLE SHEETS FORM SUBMISSION HANDLER
     function openRsvpModal() {
       const rsvpSection = document.getElementById('rsvp-section');
       rsvpSection.scrollIntoView({ behavior: 'smooth' });
@@ -1088,21 +1130,57 @@
     const rsvpForm = document.getElementById('inline-rsvp-form');
     const rsvpConfirmation = document.getElementById('rsvp-confirmation');
     const resetRsvpBtn = document.getElementById('reset-rsvp-btn');
+    const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
+    const rsvpError = document.getElementById('rsvp-error');
 
-    rsvpForm.addEventListener('submit', (e) => {
+    rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      rsvpError.classList.add('hidden');
+      rsvpError.textContent = '';
+
       const name = document.getElementById('guest-name').value.trim();
+      const email = document.getElementById('guest-email').value.trim();
       const count = document.getElementById('guest-count').value;
       const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const notes = document.getElementById('guest-notes').value.trim();
 
-      document.getElementById('conf-name').textContent = name || 'Guest';
-      document.getElementById('conf-status').textContent =
-        attendance === 'Joyfully Accepts'
-          ? `Status: Joyfully Accepts (${count} ${count === '1' ? 'Guest' : 'Guests'})`
-          : 'Status: Regretfully Declines — You will be missed!';
+      const payload = {
+        name,
+        email,
+        guests: count,
+        attendance,
+        notes,
+        submittedAt: new Date().toISOString()
+      };
 
-      rsvpForm.classList.add('hidden');
-      rsvpConfirmation.classList.remove('hidden');
+      rsvpSubmitBtn.disabled = true;
+      rsvpSubmitBtn.textContent = 'Sending RSVP...';
+
+      try {
+        await fetch(RSVP_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        document.getElementById('conf-name').textContent = name || 'Guest';
+        document.getElementById('conf-status').textContent =
+          attendance === 'Joyfully Accepts'
+            ? `Status: Joyfully Accepts (${count} ${count === '1' ? 'Guest' : 'Guests'})`
+            : 'Status: Regretfully Declines — You will be missed!';
+
+        rsvpForm.classList.add('hidden');
+        rsvpConfirmation.classList.remove('hidden');
+      } catch (err) {
+        rsvpError.textContent = 'Could not send RSVP right now. Please try again in a moment.';
+        rsvpError.classList.remove('hidden');
+      } finally {
+        rsvpSubmitBtn.disabled = false;
+        rsvpSubmitBtn.textContent = 'Confirm RSVP';
+      }
     });
 
     resetRsvpBtn.addEventListener('click', () => {
