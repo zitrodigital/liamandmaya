@@ -1126,6 +1126,17 @@
     });
 
     // 6. RSVP MODAL TRIGGER & GOOGLE SHEETS FORM SUBMISSION HANDLER
+    function formatReadableTimestamp(date = new Date()) {
+      return date.toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+    }
+
     function openRsvpModal() {
       const rsvpSection = document.getElementById('rsvp-section');
       rsvpSection.scrollIntoView({ behavior: 'smooth' });
@@ -1150,15 +1161,18 @@
       const count = document.getElementById('guest-count').value;
       const attendance = document.querySelector('input[name="attendance"]:checked').value;
       const notes = document.getElementById('guest-notes').value.trim();
+      const timestamp = formatReadableTimestamp(new Date());
 
       const payload = {
         client: "Liam & Maya",
+        timestamp,
+        Timestamp: timestamp,
         name,
         email,
         guests: count,
         attendance,
         notes,
-        submittedAt: new Date().toISOString()
+        submittedAt: timestamp
       };
 
       rsvpSubmitBtn.disabled = true;
