@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F1C0E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <title>LIAM &amp; MAYA — Interactive Wedding Microsite</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (Display Serif) & Montserrat (Editorial Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#1D331B',
+              dark: '#152614',
+              deeper: '#0F1C0E',
+              light: '#274224',
+            },
+            champagne: {
+              DEFAULT: '#B5946B',
+              light: '#CCAFA8',
+              bright: '#D4B68C',
+              muted: 'rgba(181, 148, 107, 0.35)',
+            },
+            sage: '#9EA899',
+            cream: '#E5DFD3',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          letterSpacing: {
+            editorial: '0.25em',
+            wideplus: '0.18em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Aesthetic & Custom Scrollbar */
+    body {
+      background-color: #1D331B;
+      color: #E5DFD3;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #152614;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B5946B;
+      border-radius: 4px;
+    }
+
+    /* Subtle Botanical Paper Texture Overlay */
+    .botanical-texture {
+      background-image: radial-gradient(rgba(181, 148, 107, 0.06) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    /* ============================================================
+       SIGNATURE OPENING POUCH / ENVELOPE GATE (3D FLAP ANIMATION)
+       ============================================================ */
+    #envelope-gate {
+      perspective: 1800px;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+
+    #envelope-gate.gate-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(92vw, 540px);
+      height: min(68vh, 380px);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-body {
+      position: relative;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #1a2f18 0%, #122111 100%);
+      border: 1px solid rgba(181, 148, 107, 0.55);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(0, 0, 0, 0.35);
+      border-radius: 6px;
+      overflow: visible;
+      transform-style: preserve-3d;
+    }
+
+    /* Inner Invitation Card that slides upward when flap opens */
+    .envelope-card {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 10%;
+      bottom: 8%;
+      background: #1D331B;
+      border: 1px solid #B5946B;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 2;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .envelope-wrapper.is-open .envelope-card {
+      transform: translateY(-44%);
+    }
+
+    /* Front Pocket Flaps (Left, Right, Bottom) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 6px;
+      background:
+        linear-gradient(152deg, #182b16 49.5%, rgba(181, 148, 107, 0.35) 50%, transparent 50.5%),
+        linear-gradient(208deg, #182b16 49.5%, rgba(181, 148, 107, 0.35) 50%, transparent 50.5%),
+        linear-gradient(0deg, #152614 0%, #1c311a 100%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+      border-top: 1px solid rgba(181, 148, 107, 0.4);
+    }
+
+    /* Top Triangular Flap with realistic hinge & shadow */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(180deg, #254022 0%, #172915 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+      z-index: 4;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Subtle gold border line along the triangular flap edge */
+    .envelope-flap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(181, 148, 107, 0.55), transparent 55%, rgba(181, 148, 107, 0.55));
+      clip-path: polygon(0 0, 100% 0, 50% 100%, 0 0, 100% 0, 50% calc(100% - 2px), calc(100% - 2px) 2px, 2px 2px, 50% calc(100% - 2px));
+      pointer-events: none;
+    }
+
+    /* Gentle hover tilt before opening */
+    .envelope-wrapper:not(.is-open):hover .envelope-flap {
+      transform: rotateX(14deg);
+    }
+
+    /* Full flap swing when opened */
+    .envelope-wrapper.is-open .envelope-flap {
+      transform: rotateX(172deg);
+      filter: drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.3));
+      z-index: 1;
+    }
+
+    /* Wax Seal Button */
+    .wax-seal-btn {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrapper.is-open .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -85%) scale(0.75);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       ARCHITECTURAL IMAGE SLOT ("BUTAS") STYLING
+       ============================================================ */
+    .photo-slot {
+      position: relative;
+      background-color: #152614;
+      border: 1px dashed rgba(181, 148, 107, 0.55);
+      overflow: hidden;
+      transition: border-color 0.35s ease, transform 0.4s ease;
+    }
+
+    .photo-slot:hover {
+      border-color: #B5946B;
+    }
+
+    .photo-slot img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+
+    /* Placeholder UI visible when image file isn't placed in ./images/ yet */
+    .slot-blueprint {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      background:
+        linear-gradient(to right, rgba(181, 148, 107, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(181, 148, 107, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s ease-out, transform 0.85s ease-out;
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Wedding Party Grayscale-to-Color Editorial Hover */
+    .party-photo {
+      filter: grayscale(100%) contrast(1.06);
+    }
+    .group:hover .party-photo {
+      filter: grayscale(0%) contrast(1);
+      transform: scale(1.04);
+    }
+
+  </style>
+</head>
+<body class="botanical-texture antialiased selection:bg-champagne selection:text-forest-dark">
+
+
+  <!-- =====================================================================
+       0. SIGNATURE OPENING POUCH / ENVELOPE GATE
+       ===================================================================== -->
+  <div id="envelope-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-forest-deeper/95 backdrop-blur-md px-4">
+    <p class="font-sans text-[11px] uppercase tracking-editorial text-champagne/80 mb-6 animate-pulse">
+      You Are Cordially Invited
+    </p>
+
+    <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open Wedding Invitation Envelope">
+      <div class="envelope-body">
+        <!-- Inner Card -->
+        <div class="envelope-card rounded">
+          <span class="font-sans text-[10px] uppercase tracking-editorial text-sage mb-2">Together With Their Families</span>
+          <h2 class="font-serif text-3xl sm:text-4xl tracking-editorial text-champagne uppercase">LIAM &amp; MAYA</h2>
+          <div class="w-16 h-[1px] bg-champagne/60 my-3"></div>
+          <p class="font-sans text-xs tracking-wideplus text-cream/90 uppercase">October 24, 2027 &bull; Balesin Island</p>
+        </div>
+
+        <!-- Front Pocket -->
+        <div class="envelope-pocket"></div>
+
+        <!-- Top Flap -->
+        <div class="envelope-flap"></div>
+
+        <!-- Interactive Wax Seal Trigger -->
+        <button
+          id="open-envelope-btn"
+          type="button"
+          aria-label="Open Wedding Invitation"
+          class="wax-seal-btn group flex flex-col items-center focus:outline-none"
+        >
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#C8A679] via-[#A88459] to-[#7D603C] p-1 shadow-[0_10px_25px_rgba(0,0,0,0.65)] border border-[#E6CBA5]/50 transition-transform duration-300 group-hover:scale-105 flex items-center justify-center">
+            <div class="w-full h-full rounded-full border border-forest-dark/40 flex flex-col items-center justify-center">
+              <span class="font-serif text-xl sm:text-2xl font-semibold tracking-widest text-forest-deeper">L&amp;M</span>
+              <span class="font-sans text-[8px] uppercase tracking-widest text-forest-deeper/80 mt-0.5">Tap to Open</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <button
+      id="skip-envelope-btn"
+      type="button"
+      class="mt-8 font-sans text-[11px] uppercase tracking-editorial text-sage hover:text-champagne transition-colors underline underline-offset-4"
+    >
+      Enter Microsite
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       1. STICKY EDITORIAL NAVIGATION
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-forest/95 backdrop-blur-md border-b border-champagne/20 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Monogram / Couple Name -->
+      <a href="#top" class="font-serif text-lg sm:text-xl tracking-editorial text-champagne uppercase hover:text-champagne-bright transition-colors">
+        LIAM &amp; MAYA
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center space-x-8 font-sans text-xs tracking-wideplus text-champagne/90">
+        <a href="#venue" class="hover:text-cream transition-colors">Venue</a>
+        <a href="#wedding-party" class="hover:text-cream transition-colors">Wedding Party</a>
+        <a href="#dress-code" class="hover:text-cream transition-colors">Dress Code</a>
+        <a href="#schedule" class="hover:text-cream transition-colors">Schedule</a>
+        <a href="#accommodations" class="hover:text-cream transition-colors">Accommodations</a>
+        <button
+          type="button"
+          onclick="openRsvpModal()"
+          class="border border-champagne px-5 py-2.5 text-champagne hover:bg-champagne hover:text-forest-dark transition-all duration-300 uppercase tracking-editorial text-[11px] font-medium rounded-sm"
+        >
+          RSVP
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex items-center gap-3 lg:hidden">
+        <button
+          type="button"
+          onclick="openRsvpModal()"
+          class="border border-champagne px-3.5 py-1.5 text-champagne text-[11px] uppercase tracking-widest rounded-sm"
+        >
+          RSVP
+        </button>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle Menu"
+          class="p-2 text-champagne hover:text-cream focus:outline-none"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-forest-dark border-b border-champagne/25 px-6 py-6 space-y-4 font-sans text-xs tracking-wideplus uppercase text-champagne">
+      <a href="#venue" class="block py-1.5 hover:text-cream mobile-nav-link">Venue</a>
+      <a href="#wedding-party" class="block py-1.5 hover:text-cream mobile-nav-link">Wedding Party</a>
+      <a href="#dress-code" class="block py-1.5 hover:text-cream mobile-nav-link">Dress Code</a>
+      <a href="#schedule" class="block py-1.5 hover:text-cream mobile-nav-link">Schedule</a>
+      <a href="#accommodations" class="block py-1.5 hover:text-cream mobile-nav-link">Accommodations</a>
+      <a href="#rsvp-section" class="block py-1.5 hover:text-cream mobile-nav-link">RSVP Form</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION & SIGNATURE LIVE COUNTDOWN
+       ===================================================================== -->
+  <main id="top">
+    <!-- Full-Bleed Couple Hero Image Slot ("Butas" 01) -->
+    <section class="w-full max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-8 pt-0 sm:pt-4">
+      <div class="photo-slot w-full aspect-[16/10] sm:aspect-[16/8] lg:aspect-[21/9] rounded-none sm:rounded-sm shadow-2xl">
+        <img
+          src="./images/hero-couple.jpg"
+          alt="Liam and Maya Golden Hour Portrait"
+          onerror="this.style.display='none'"
+        />
+        <!-- Architectural Placeholder Blueprint -->
+        <div class="slot-blueprint">
+          <svg class="w-10 h-10 text-champagne/70 mb-3" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span class="font-serif text-lg sm:text-xl tracking-wideplus text-champagne uppercase">Hero Couple Photo Slot</span>
+          <code class="mt-1.5 px-3 py-1 bg-forest/90 border border-champagne/40 rounded text-[11px] sm:text-xs text-cream font-mono">
+            ./images/hero-couple.jpg
+          </code>
+          <span class="mt-2 font-sans text-[11px] text-sage">Recommended: Landscape Golden-Hour Photo (1920 &times; 900px)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Title Block & Signature Countdown -->
+    <section class="max-w-3xl mx-auto px-6 py-16 sm:py-24 text-center reveal-section">
+      <h1 class="font-serif text-4xl sm:text-6xl tracking-[0.28em] text-champagne uppercase font-normal">
+        LIAM
+      </h1>
+
+      <!-- Horizontal Champagne Divider with Ampersand -->
+      <div class="flex items-center justify-center gap-6 my-5 sm:my-6">
+        <span class="h-[1px] w-24 sm:w-36 bg-champagne/60"></span>
+        <span class="font-serif italic text-xl sm:text-2xl text-champagne">&amp;</span>
+        <span class="h-[1px] w-24 sm:w-36 bg-champagne/60"></span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl tracking-[0.28em] text-champagne uppercase font-normal">
+        MAYA
+      </h1>
+
+      <p class="mt-8 font-sans text-xs sm:text-sm tracking-[0.32em] text-champagne/90 uppercase">
+        OCTOBER 24, 2027
+      </p>
+
+      <!-- Signature Live Countdown Timer -->
+      <div class="mt-10 grid grid-cols-4 gap-2.5 sm:gap-5 max-w-lg mx-auto">
+        <div class="bg-forest-dark/90 border border-champagne/35 py-3.5 px-2 rounded-sm">
+          <span id="cd-days" class="block font-serif text-2xl sm:text-4xl text-champagne">000</span>
+          <span class="font-sans text-[9px] sm:text-[10px] uppercase tracking-editorial text-sage mt-1 block">Days</span>
+        </div>
+        <div class="bg-forest-dark/90 border border-champagne/35 py-3.5 px-2 rounded-sm">
+          <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl text-champagne">00</span>
+          <span class="font-sans text-[9px] sm:text-[10px] uppercase tracking-editorial text-sage mt-1 block">Hours</span>
+        </div>
+        <div class="bg-forest-dark/90 border border-champagne/35 py-3.5 px-2 rounded-sm">
+          <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl text-champagne">00</span>
+          <span class="font-sans text-[9px] sm:text-[10px] uppercase tracking-editorial text-sage mt-1 block">Mins</span>
+        </div>
+        <div class="bg-forest-dark/90 border border-champagne/35 py-3.5 px-2 rounded-sm">
+          <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl text-champagne">00</span>
+          <span class="font-sans text-[9px] sm:text-[10px] uppercase tracking-editorial text-sage mt-1 block">Secs</span>
+        </div>
+      </div>
+
+      <!-- Primary RSVP CTA Button -->
+      <div class="mt-10">
+        <button
+          type="button"
+          onclick="openRsvpModal()"
+          class="border border-champagne px-8 py-3.5 font-sans text-xs tracking-wideplus text-champagne hover:bg-champagne hover:text-forest-dark transition-all duration-300 rounded-sm"
+        >
+          RSVP by September 1, 2027
+        </button>
+      </div>
+
+      <div class="w-14 h-[1px] bg-champagne/50 mx-auto my-10"></div>
+
+      <!-- Welcome Note -->
+      <div class="space-y-5 font-sans text-xs sm:text-sm leading-relaxed text-champagne/90 max-w-xl mx-auto font-light">
+        <p>
+          Welcome to our Interactive Wedding Microsite! Find out all the details for our big day below. If you have any questions please don&rsquo;t hesitate to ask us.
+        </p>
+        <p class="text-sage">
+          As this is an adults-only event, we kindly ask that you leave the kiddies at home.
+        </p>
+      </div>
+
+      <div class="w-14 h-[1px] bg-champagne/50 mx-auto mt-10"></div>
+    </section>
+
+    <!-- =====================================================================
+         3. VENUE SECTION (3-COLUMN EDITORIAL + BESPOKE CREST)
+         ===================================================================== -->
+    <section id="venue" class="max-w-6xl mx-auto px-6 py-16 sm:py-24 reveal-section">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-serif text-3xl sm:text-5xl tracking-[0.26em] text-champagne uppercase">
+          VENUE
+        </h2>
+        <p class="mt-6 font-sans text-xs sm:text-sm leading-7 text-champagne/90 font-light">
+          Welcome to Balesin Island&rsquo;s vibrant destination for Asian Mediterranean food and cocktails. Balesin Island is located at
+          <button
+            type="button"
+            onclick="toggleMapModal(true)"
+            class="underline underline-offset-4 text-champagne hover:text-cream transition-colors font-normal"
+          >
+            Lamon Bay, Polillo
+          </button>
+          in Quezon Province.
+        </p>
+      </div>
+
+      <!-- 3-Column Venue Showcase -->
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <!-- Left Vertical Photo Slot ("Butas" 02) -->
+        <div class="photo-slot w-full aspect-[3/4] rounded-sm shadow-xl">
+          <img
+            src="./images/venue-left.jpg"
+            alt="Orchard Restaurant Interior Bar"
+            onerror="this.style.display='none'"
+          />
+          <div class="slot-blueprint">
+            <span class="font-serif text-base tracking-wideplus text-champagne uppercase">Venue Left Photo</span>
+            <code class="mt-1.5 px-2.5 py-1 bg-forest/90 border border-champagne/40 rounded text-[11px] text-cream font-mono">
+              ./images/venue-left.jpg
+            </code>
+            <span class="mt-1.5 font-sans text-[10px] text-sage">Portrait 3:4 (800 &times; 1067px)</span>
+          </div>
+        </div>
+
+        <!-- Center Bespoke Botanical Arch Emblem (SVG) -->
+        <div class="flex flex-col items-center justify-center py-6 px-4">
+          <svg class="w-56 sm:w-64 h-auto text-champagne" viewBox="0 0 260 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer Botanical Arch Frame -->
+            <path d="M20 320V130C20 69.2487 69.2487 20 130 20C190.751 20 240 69.2487 240 130V320" stroke="currentColor" stroke-width="1.6"/>
+            <!-- Geometric Canopy Lines -->
+            <path d="M130 50V255" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M122 65V255H92" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M138 65V255H168" stroke="currentColor" stroke-width="1.5"/>
+            <!-- Left Branch Geometry -->
+            <path d="M122 110L82 70V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M122 135L70 83V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M122 160L58 96V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M122 185L46 109V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M110 220V155L82 127" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M98 220V172L70 144" stroke="currentColor" stroke-width="1.5"/>
+            <!-- Right Branch Geometry -->
+            <path d="M138 110L178 70V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M138 135L190 83V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M138 160L202 96V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M138 185L214 109V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M150 220V155L178 127" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M162 220V172L190 144" stroke="currentColor" stroke-width="1.5"/>
+            <!-- Diamond Blossom Accents -->
+            <g fill="currentColor">
+              <polygon points="46,232 49,235 46,238 43,235"/>
+              <polygon points="58,232 61,235 58,238 55,235"/>
+              <polygon points="70,232 73,235 70,238 67,235"/>
+              <polygon points="82,232 85,235 82,238 79,235"/>
+              <polygon points="94,232 97,235 94,238 91,235"/>
+              <polygon points="106,232 109,235 106,238 103,235"/>
+              <polygon points="154,232 157,235 154,238 151,235"/>
+              <polygon points="166,232 169,235 166,238 163,235"/>
+              <polygon points="178,232 181,235 178,238 175,235"/>
+              <polygon points="190,232 193,235 190,238 187,235"/>
+              <polygon points="202,232 205,235 202,238 199,235"/>
+              <polygon points="214,232 217,235 214,238 211,235"/>
+            </g>
+            <!-- Balesin Island -->
+            <text x="130" y="295" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="22" letter-spacing="10">Balesin Island</text>
+          </svg>
+
+          <button
+            type="button"
+            onclick="toggleMapModal(true)"
+            class="mt-2 font-sans text-[11px] uppercase tracking-editorial text-sage hover:text-champagne transition-colors flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <span>View Location &amp; Map</span>
+          </button>
+        </div>
+
+        <!-- Right Vertical Photo Slot ("Butas" 03) -->
+        <div class="photo-slot w-full aspect-[3/4] rounded-sm shadow-xl">
+          <img
+            src="./images/venue-right.jpg"
+            alt="Orchard Restaurant Dining Lounge"
+            onerror="this.style.display='none'"
+          />
+          <div class="slot-blueprint">
+            <span class="font-serif text-base tracking-wideplus text-champagne uppercase">Venue Right Photo</span>
+            <code class="mt-1.5 px-2.5 py-1 bg-forest/90 border border-champagne/40 rounded text-[11px] text-cream font-mono">
+              ./images/venue-right.jpg
+            </code>
+            <span class="mt-1.5 font-sans text-[10px] text-sage">Portrait 3:4 (800 &times; 1067px)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. WEDDING PARTY (8 CIRCULAR EDITORIAL PORTRAIT SLOTS)
+         ===================================================================== -->
+    <section id="wedding-party" class="max-w-6xl mx-auto px-6 py-16 sm:py-24 reveal-section">
+      <div class="text-center">
+        <h2 class="font-serif text-3xl sm:text-5xl tracking-[0.26em] text-champagne uppercase">
+          WEDDING PARTY
+        </h2>
+        <p class="mt-3 font-sans text-xs tracking-wideplus text-sage uppercase">
+          The dearest friends and family standing closest to Liam &amp; Maya
+        </p>
+      </div>
+
+      <!-- 4-Column Responsive Grid -->
+      <div id="wedding-party-grid" class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12">
+        <!-- Rendered cleanly via JavaScript below for maintainability -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. INTERACTIVE DRESS CODE & PALETTE SWATCHES
+         ===================================================================== -->
+    <section id="dress-code" class="max-w-4xl mx-auto px-6 py-16 sm:py-24 text-center reveal-section">
+      <h2 class="font-serif text-3xl sm:text-5xl tracking-[0.26em] text-champagne uppercase">
+        DRESS CODE
+      </h2>
+      <p class="mt-6 font-sans text-xs sm:text-sm leading-7 text-champagne/90 font-light max-w-2xl mx-auto">
+        Please help us create our vision by wearing <strong class="font-medium text-cream">soft neutral colours</strong> (some examples below). Anything from cocktail dress to formal attire fits our vision.
+      </p>
+
+      <!-- 8 Circular Interactive Swatches -->
+      <div id="swatch-container" class="mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+        <!-- Swatches injected via JS -->
+      </div>
+
+      <!-- Interactive Swatch Guidance Card -->
+      <div id="swatch-preview-card" class="mt-8 max-w-md mx-auto bg-forest-dark/90 border border-champagne/35 px-6 py-4 rounded-sm transition-all duration-300">
+        <div class="flex items-center justify-center gap-3">
+          <span id="swatch-dot" class="w-3.5 h-3.5 rounded-full border border-cream/30" style="background-color: #B39D8D;"></span>
+          <span id="swatch-title" class="font-serif text-lg tracking-wideplus text-champagne uppercase">Warm Taupe</span>
+        </div>
+        <p id="swatch-desc" class="mt-1.5 font-sans text-xs text-sage font-light">
+          Click or tap any colour swatch above to view attire pairing suggestions.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. ALTERNATING VERTICAL TIMELINE SCHEDULE
+         ===================================================================== -->
+    <section id="schedule" class="max-w-5xl mx-auto px-6 py-16 sm:py-24 reveal-section">
+      <h2 class="font-serif text-3xl sm:text-5xl tracking-[0.26em] text-champagne uppercase text-center">
+        SCHEDULE
+      </h2>
+
+      <div class="relative mt-16">
+        <!-- Center Vertical Champagne Line (Desktop) / Left Line (Mobile) -->
+        <div class="hidden md:block absolute left-1/2 top-2 bottom-2 w-[1px] bg-champagne/60 -translate-x-1/2"></div>
+        <div class="md:hidden absolute left-4 top-2 bottom-2 w-[1px] bg-champagne/60"></div>
+
+        <!-- Timeline Item 1: Welcome Drink -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 pl-10 md:pl-0">
+          <!-- Center Node -->
+          <span class="hidden md:block absolute left-1/2 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+          <span class="md:hidden absolute left-4 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+
+          <div class="md:text-right">
+            <h3 class="font-serif text-xl sm:text-2xl tracking-wideplus text-champagne uppercase">WELCOME DRINK</h3>
+            <p class="mt-2 font-sans text-xs sm:text-sm text-champagne/80 tracking-widest">5:00pm</p>
+            <p class="mt-3 font-sans text-xs sm:text-sm text-champagne/90 font-light">
+              Have a drink (or two) before things get mushy.
+            </p>
+          </div>
+
+          <div>
+            <div class="photo-slot w-full max-w-sm aspect-[16/10] rounded-sm shadow-lg">
+              <img src="./images/schedule-1.jpg" alt="Welcome Signature Cocktails" onerror="this.style.display='none'" />
+              <div class="slot-blueprint">
+                <span class="font-serif text-sm tracking-wideplus text-champagne uppercase">Schedule Photo 01</span>
+                <code class="mt-1 px-2 py-0.5 bg-forest/90 border border-champagne/40 rounded text-[10px] text-cream font-mono">./images/schedule-1.jpg</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2: Ceremony -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 pl-10 md:pl-0">
+          <span class="hidden md:block absolute left-1/2 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+          <span class="md:hidden absolute left-4 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+
+          <div class="order-2 md:order-1 flex md:justify-end">
+            <div class="photo-slot w-full max-w-sm aspect-[16/10] rounded-sm shadow-lg">
+              <img src="./images/schedule-2.jpg" alt="Botanical Ceremony Setting" onerror="this.style.display='none'" />
+              <div class="slot-blueprint">
+                <span class="font-serif text-sm tracking-wideplus text-champagne uppercase">Schedule Photo 02</span>
+                <code class="mt-1 px-2 py-0.5 bg-forest/90 border border-champagne/40 rounded text-[10px] text-cream font-mono">./images/schedule-2.jpg</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-1 md:order-2 md:text-left">
+            <h3 class="font-serif text-xl sm:text-2xl tracking-wideplus text-champagne uppercase">CEREMONY</h3>
+            <p class="mt-2 font-sans text-xs sm:text-sm text-champagne/80 tracking-widest">5:30pm</p>
+            <p class="mt-3 font-sans text-xs sm:text-sm text-champagne/90 font-light">
+              We&rsquo;ll make it official!
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3: Cocktail Reception -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 pl-10 md:pl-0">
+          <span class="hidden md:block absolute left-1/2 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+          <span class="md:hidden absolute left-4 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+
+          <div class="md:text-right">
+            <h3 class="font-serif text-xl sm:text-2xl tracking-wideplus text-champagne uppercase">COCKTAIL RECEPTION</h3>
+            <p class="mt-2 font-sans text-xs sm:text-sm text-champagne/80 tracking-widest">6:00pm</p>
+            <p class="mt-3 font-sans text-xs sm:text-sm text-champagne/90 font-light">
+              Enjoy delicious hors d&rsquo;oeuvres and drinks from the open bar.
+            </p>
+          </div>
+
+          <div>
+            <div class="photo-slot w-full max-w-sm aspect-[16/10] rounded-sm shadow-lg">
+              <img src="./images/schedule-3.jpg" alt="Asian Mediterranean Hors d'Oeuvres" onerror="this.style.display='none'" />
+              <div class="slot-blueprint">
+                <span class="font-serif text-sm tracking-wideplus text-champagne uppercase">Schedule Photo 03</span>
+                <code class="mt-1 px-2 py-0.5 bg-forest/90 border border-champagne/40 rounded text-[10px] text-cream font-mono">./images/schedule-3.jpg</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Item 4: Speeches & First Dance -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 pl-10 md:pl-0">
+          <span class="hidden md:block absolute left-1/2 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+          <span class="md:hidden absolute left-4 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+
+          <div class="order-2 md:order-1 flex md:justify-end">
+            <div class="photo-slot w-full max-w-sm aspect-[16/10] rounded-sm shadow-lg">
+              <img src="./images/schedule-4.jpg" alt="Evening Bar & Chandeliers" onerror="this.style.display='none'" />
+              <div class="slot-blueprint">
+                <span class="font-serif text-sm tracking-wideplus text-champagne uppercase">Schedule Photo 04</span>
+                <code class="mt-1 px-2 py-0.5 bg-forest/90 border border-champagne/40 rounded text-[10px] text-cream font-mono">./images/schedule-4.jpg</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-1 md:order-2 md:text-left">
+            <h3 class="font-serif text-xl sm:text-2xl tracking-wideplus text-champagne uppercase">SPEECHES &amp; FIRST DANCE</h3>
+            <p class="mt-2 font-sans text-xs sm:text-sm text-champagne/80 tracking-widest">7:30pm</p>
+            <p class="mt-3 font-sans text-xs sm:text-sm text-champagne/90 font-light">
+              Hear a few tales and watch us dance awkwardly.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 5: Party! -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center pl-10 md:pl-0">
+          <span class="hidden md:block absolute left-1/2 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+          <span class="md:hidden absolute left-4 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+
+          <div class="md:text-right">
+            <h3 class="font-serif text-xl sm:text-2xl tracking-wideplus text-champagne uppercase">PARTY!</h3>
+            <p class="mt-2 font-sans text-xs sm:text-sm text-champagne/80 tracking-widest">9:00pm</p>
+            <p class="mt-3 font-sans text-xs sm:text-sm text-champagne/90 font-light">
+              Wear your dancing shoes!
+            </p>
+          </div>
+
+          <div>
+            <div class="photo-slot w-full max-w-sm aspect-[16/10] rounded-sm shadow-lg">
+              <img src="./images/schedule-5.jpg" alt="Late Night Celebration" onerror="this.style.display='none'" />
+              <div class="slot-blueprint">
+                <span class="font-serif text-sm tracking-wideplus text-champagne uppercase">Schedule Photo 05</span>
+                <code class="mt-1 px-2 py-0.5 bg-forest/90 border border-champagne/40 rounded text-[10px] text-cream font-mono">./images/schedule-5.jpg</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. ACCOMMODATIONS & REGISTRY NOTES
+         ===================================================================== -->
+    <section id="accommodations" class="max-w-5xl mx-auto px-6 py-16 sm:py-24 reveal-section">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Accommodations Card -->
+        <div class="bg-forest-dark/90 border border-champagne/30 p-8 sm:p-10 text-center rounded-sm">
+          <h3 class="font-serif text-2xl sm:text-3xl tracking-editorial text-champagne uppercase">
+            ACCOMMODATIONS
+          </h3>
+          <div class="w-12 h-[1px] bg-champagne/50 mx-auto my-5"></div>
+          <p class="font-sans text-xs sm:text-sm leading-7 text-champagne/90 font-light">
+            A preferred guest room block has been reserved at <strong class="text-cream font-medium">Balesin Hotel</strong>, located just a 6-minute walk from Main Hall. Mention the <span class="italic">Liam &amp; Maya Wedding</span> when booking.
+          </p>
+        </div>
+
+        <!-- Registry Card -->
+        <div class="bg-forest-dark/90 border border-champagne/30 p-8 sm:p-10 text-center rounded-sm">
+          <h3 class="font-serif text-2xl sm:text-3xl tracking-editorial text-champagne uppercase">
+            REGISTRY
+          </h3>
+          <div class="w-12 h-[1px] bg-champagne/50 mx-auto my-5"></div>
+          <p class="font-sans text-xs sm:text-sm leading-7 text-champagne/90 font-light">
+            Your presence at our celebration is the greatest gift we could ask for. Should you wish to honour us with a gift, a wishing well for our honeymoon adventure will be available at the reception.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. SIGNATURE INTERACTIVE RSVP SECTION
+         ===================================================================== -->
+    <section id="rsvp-section" class="max-w-2xl mx-auto px-6 py-16 sm:py-24 reveal-section">
+      <div class="bg-forest-dark border border-champagne/40 p-8 sm:p-12 rounded-sm shadow-2xl">
+        <div class="text-center">
+          <span class="font-sans text-[10px] uppercase tracking-editorial text-sage">Kindly Respond</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl tracking-[0.26em] text-champagne uppercase">
+            RSVP
+          </h2>
+          <p class="mt-3 font-sans text-xs text-champagne/80 font-light">
+            Please confirm your attendance by September 1, 2027.
+          </p>
+        </div>
+
+        <!-- Interactive RSVP Form -->
+        <form id="inline-rsvp-form" class="mt-8 space-y-5 font-sans text-xs">
+          <div>
+            <label for="guest-name" class="block uppercase tracking-wideplus text-champagne/90 mb-2">Full Name *</label>
+            <input
+              id="guest-name"
+              type="text"
+              required
+              placeholder="e.g., Camille Santos"
+              class="w-full bg-forest border border-champagne/40 focus:border-champagne px-4 py-3 text-cream placeholder-sage/50 focus:outline-none rounded-sm"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guest-email" class="block uppercase tracking-wideplus text-champagne/90 mb-2">Email Address *</label>
+              <input
+                id="guest-email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="w-full bg-forest border border-champagne/40 focus:border-champagne px-4 py-3 text-cream placeholder-sage/50 focus:outline-none rounded-sm"
+              />
+            </div>
+
+            <div>
+              <label for="guest-count" class="block uppercase tracking-wideplus text-champagne/90 mb-2">Party Size</label>
+              <select
+                id="guest-count"
+                class="w-full bg-forest border border-champagne/40 focus:border-champagne px-4 py-3 text-cream focus:outline-none rounded-sm"
+              >
+                <option value="1">1 Guest (Just Me)</option>
+                <option value="2">2 Guests (Couple)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Attendance Radio Pills -->
+          <div>
+            <span class="block uppercase tracking-wideplus text-champagne/90 mb-2">Will You Be Joining Us? *</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="Joyfully Accepts" checked class="peer sr-only" />
+                <div class="border border-champagne/40 peer-checked:border-champagne peer-checked:bg-champagne peer-checked:text-forest-dark text-champagne py-3 px-4 text-center uppercase tracking-wider transition-all rounded-sm">
+                  Joyfully Accepts
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="Regretfully Declines" class="peer sr-only" />
+                <div class="border border-champagne/40 peer-checked:border-champagne peer-checked:bg-champagne peer-checked:text-forest-dark text-champagne py-3 px-4 text-center uppercase tracking-wider transition-all rounded-sm">
+                  Regretfully Declines
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="guest-notes" class="block uppercase tracking-wideplus text-champagne/90 mb-2">Dietary Requirements or Song Request</label>
+            <textarea
+              id="guest-notes"
+              rows="3"
+              placeholder="Allergies, vegetarian preference, or a song that will get you on the dance floor..."
+              class="w-full bg-forest border border-champagne/40 focus:border-champagne px-4 py-3 text-cream placeholder-sage/50 focus:outline-none rounded-sm"
+            ></textarea>
+          </div>
+
+          <p id="rsvp-error" class="hidden text-center text-xs text-amber-300 font-sans"></p>
+
+          <button
+            id="rsvp-submit-btn"
+            type="submit"
+            class="w-full border border-champagne bg-champagne text-forest-dark hover:bg-transparent hover:text-champagne py-3.5 uppercase tracking-editorial font-medium transition-all duration-300 rounded-sm disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            Confirm RSVP
+          </button>
+        </form>
+
+        <!-- Confirmation Receipt (Hidden until submitted) -->
+        <div id="rsvp-confirmation" class="hidden mt-8 border border-champagne/60 bg-forest/90 p-6 text-center rounded-sm">
+          <div class="w-12 h-12 rounded-full border border-champagne mx-auto flex items-center justify-center text-champagne mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl tracking-wideplus text-champagne uppercase">Thank You, <span id="conf-name">Guest</span></h3>
+          <p id="conf-status" class="mt-2 font-sans text-xs text-cream/90"></p>
+          <p class="mt-3 font-sans text-[11px] text-sage">
+            Your response has been recorded for Liam &amp; Maya&rsquo;s celebration on October 24, 2027.
+          </p>
+          <button
+            type="button"
+            id="reset-rsvp-btn"
+            class="mt-5 font-sans text-[11px] uppercase tracking-editorial text-champagne underline underline-offset-4 hover:text-cream"
+          >
+            Update Response
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER & PORTFOLIO DEMO CONTROLS
+       ===================================================================== -->
+  <footer class="border-t border-champagne/20 bg-forest-dark py-12 px-6 text-center">
+    <p class="font-serif text-xl tracking-editorial text-champagne uppercase">LIAM &amp; MAYA</p>
+    <p class="mt-2 font-sans text-[11px] tracking-wideplus text-sage uppercase">October 24, 2027 &bull; Balesin Island Club</p>
+
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+      <button
+        type="button"
+        id="replay-envelope-btn"
+        class="border border-champagne/40 px-4 py-2 font-sans text-[10px] uppercase tracking-editorial text-champagne hover:border-champagne hover:bg-champagne/10 transition-all rounded-sm"
+      >
+        Replay Opening Envelope
+      </button>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-champagne/15">
+      <p class="font-sans text-[10px] uppercase tracking-editorial text-sage">
+        Designed and Developed by <span class="text-champagne font-medium">Zitro Digital</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL: VENUE MAP & DIRECTIONS
+       ===================================================================== -->
+  <div id="map-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-forest-dark border border-champagne/50 max-w-lg w-full p-6 sm:p-8 rounded-sm relative shadow-2xl">
+      <button
+        type="button"
+        onclick="toggleMapModal(false)"
+        aria-label="Close Map Modal"
+        class="absolute top-4 right-4 text-champagne hover:text-cream p-2"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <h3 class="font-serif text-2xl tracking-editorial text-champagne uppercase">BALESIN ISLAND</h3>
+      <p class="mt-1 font-sans text-xs text-sage">Lamon Bay, Polillo, Quezon Province</p>
+      <div class="mt-5 w-full h-56 bg-forest border border-champagne/30 rounded-sm overflow-hidden">
+        <iframe
+          title="Balesin Island Map"
+          class="w-full h-full border-0 opacity-90"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Balesin+Island,+Polillo,+Quezon&output=embed"
+        ></iframe>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <a
+          href="https://maps.google.com/?q=Balesin+Island,+Polillo,+Quezon"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="border border-champagne px-5 py-2.5 font-sans text-xs uppercase tracking-wideplus text-champagne hover:bg-champagne hover:text-forest-dark transition-all rounded-sm"
+        >
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: ENVELOPE ANIMATION, COUNTDOWN, DYNAMIC GRIDS & RSVP
+       ===================================================================== -->
+  <script>
+    const RSVP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDjdSZcWQsw9dYsLfCVF-zkzVgUin7xaWlpB_0IQHnVyml201VobDK3oHxT1utcsHVQw/exec";
+
+    // 1. SIGNATURE ENVELOPE / POUCH GATE LOGIC
+    const envelopeGate = document.getElementById('envelope-gate');
+    const envelopeWrapper = document.getElementById('envelope-wrapper');
+    const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+    const skipEnvelopeBtn = document.getElementById('skip-envelope-btn');
+    const replayEnvelopeBtn = document.getElementById('replay-envelope-btn');
+
+    function revealMicrosite() {
+      document.body.classList.add('microsite-entered');
+      setTimeout(() => {
+        envelopeGate.classList.add('gate-hidden');
+      }, 1450);
+    }
+
+    function openInvitationSequence() {
+      if (envelopeWrapper.classList.contains('is-open')) return;
+
+      envelopeWrapper.classList.add('is-open');
+      revealMicrosite();
+    }
+
+    openEnvelopeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInvitationSequence();
+    });
+
+    envelopeWrapper.addEventListener('click', openInvitationSequence);
+    envelopeWrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openInvitationSequence();
+      }
+    });
+
+    skipEnvelopeBtn.addEventListener('click', () => {
+      revealMicrosite();
+    });
+
+    replayEnvelopeBtn.addEventListener('click', async () => {
+      document.body.classList.remove('microsite-entered');
+      envelopeWrapper.classList.remove('is-open');
+      envelopeGate.classList.remove('gate-hidden');
+    });
+
+    // 2. MOBILE NAVIGATION DRAWER
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // PWA service worker: enables installation on supported HTTPS hosting.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch((error) => {
+          console.info('PWA service worker registration unavailable:', error);
+        });
+      });
+    }
+
+    // 3. SIGNATURE LIVE COUNTDOWN TIMER (Target: October 24, 2027 17:00)
+    const targetWeddingDate = new Date('2027-10-24T17:00:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetWeddingDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. WEDDING PARTY DATA & RENDERING (8 Circular Photo Slots)
+    const weddingParty = [
+      { role: 'MAID OF HONOUR', name: 'DEANDRA MEDORI', file: './images/party-1.jpg' },
+      { role: 'BEST MAN', name: 'LUKE FOSTER', file: './images/party-2.jpg' },
+      { role: 'BRIDESMAID', name: 'JESSIE JOHNSTON', file: './images/party-3.jpg' },
+      { role: 'GROOMSMAN', name: 'GABRIEL FERRAROTTO', file: './images/party-4.jpg' },
+      { role: 'BRIDESMAID', name: 'QUINN MACMASTER', file: './images/party-5.jpg' },
+      { role: 'GROOMSMAN', name: 'MICHAEL HAGGARTY', file: './images/party-6.jpg' },
+      { role: 'BRIDESMAID', name: 'KLAIRE MCCALLUM', file: './images/party-7.jpg' },
+      { role: 'GROOMSMAN', name: 'GRAYSON RANDALL', file: './images/party-8.jpg' }
+    ];
+
+    const partyGrid = document.getElementById('wedding-party-grid');
+    weddingParty.forEach((person, idx) => {
+      const card = document.createElement('div');
+      card.className = 'group flex flex-col items-center text-center';
+      card.innerHTML = `
+        <div class="photo-slot w-32 h-32 sm:w-40 sm:h-40 rounded-full shadow-lg">
+          <img
+            src="${person.file}"
+            alt="${person.name}"
+            class="party-photo"
+            onerror="this.style.display='none'"
+          />
+          <div class="slot-blueprint p-2">
+            <span class="font-serif text-xs text-champagne">Slot 0${idx + 1}</span>
+            <code class="mt-1 text-[9px] text-cream/90 font-mono break-all">${person.file.replace('./images/', '')}</code>
+          </div>
+        </div>
+        <span class="mt-5 font-sans text-[10px] tracking-editorial text-sage uppercase">${person.role}</span>
+        <h3 class="mt-1.5 font-serif text-base sm:text-lg tracking-wideplus text-champagne uppercase leading-snug max-w-[160px]">
+          ${person.name}
+        </h3>
+      `;
+      partyGrid.appendChild(card);
+    });
+
+    // 5. INTERACTIVE DRESS CODE PALETTE SWATCHES
+    const paletteSwatches = [
+      { name: 'Midnight Black', hex: '#080908', tip: 'Timeless formal tuxedos, tailored suits, or sleek evening gowns.' },
+      { name: 'Deep Navy', hex: '#1E325C', tip: 'A rich alternative to black for structured suits or velvet cocktail dresses.' },
+      { name: 'Slate Gray', hex: '#7D7F82', tip: 'Understated modern neutral—works effortlessly in linen or wool blends.' },
+      { name: 'Warm Taupe', hex: '#B39D8D', tip: 'Soft earthy elegance ideal for midi dresses, ties, and silk blouses.' },
+      { name: 'Soft Peach', hex: '#EBBBA0', tip: 'Warm golden-hour tone suited for flowing chiffon or satin silhouettes.' },
+      { name: 'Terracotta', hex: '#B57641', tip: 'Rich desert clay accent—gorgeous for statement gowns or pocket squares.' },
+      { name: 'Dusty Burgundy', hex: '#94474B', tip: 'Romantic autumn berry shade that pairs seamlessly with forest green.' },
+      { name: 'Sage Olive', hex: '#787A68', tip: 'Organic botanical hue that harmonizes with the venue atmosphere.' }
+    ];
+
+    const swatchContainer = document.getElementById('swatch-container');
+    const swatchDot = document.getElementById('swatch-dot');
+    const swatchTitle = document.getElementById('swatch-title');
+    const swatchDesc = document.getElementById('swatch-desc');
+
+    paletteSwatches.forEach((swatch, index) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.ariaLabel = swatch.name;
+      btn.className = 'w-12 h-12 sm:w-16 sm:h-16 rounded-full shadow-lg border-2 border-transparent hover:scale-110 focus:scale-110 focus:border-champagne transition-all duration-300 focus:outline-none';
+      btn.style.backgroundColor = swatch.hex;
+
+      const activateSwatch = () => {
+        document.querySelectorAll('#swatch-container button').forEach(b => b.classList.remove('border-champagne', 'ring-2', 'ring-champagne/40'));
+        btn.classList.add('border-champagne', 'ring-2', 'ring-champagne/40');
+        swatchDot.style.backgroundColor = swatch.hex;
+        swatchTitle.textContent = swatch.name;
+        swatchDesc.textContent = swatch.tip;
+      };
+
+      btn.addEventListener('click', activateSwatch);
+      btn.addEventListener('mouseenter', activateSwatch);
+      swatchContainer.appendChild(btn);
+
+      if (index === 3) {
+        // Default active swatch: Warm Taupe
+        btn.classList.add('border-champagne', 'ring-2', 'ring-champagne/40');
+      }
+    });
+
+    // 6. RSVP MODAL TRIGGER & GOOGLE SHEETS FORM SUBMISSION HANDLER
+    function formatReadableTimestamp(date = new Date()) {
+      return date.toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+    }
+
+    function openRsvpModal() {
+      const rsvpSection = document.getElementById('rsvp-section');
+      rsvpSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('guest-name').focus();
+      }, 650);
+    }
+
+    const rsvpForm = document.getElementById('inline-rsvp-form');
+    const rsvpConfirmation = document.getElementById('rsvp-confirmation');
+    const resetRsvpBtn = document.getElementById('reset-rsvp-btn');
+    const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
+    const rsvpError = document.getElementById('rsvp-error');
+
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      rsvpError.classList.add('hidden');
+      rsvpError.textContent = '';
+
+      const name = document.getElementById('guest-name').value.trim();
+      const email = document.getElementById('guest-email').value.trim();
+      const count = document.getElementById('guest-count').value;
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const notes = document.getElementById('guest-notes').value.trim();
+      const timestamp = formatReadableTimestamp(new Date());
+
+      const payload = {
+        client: "Liam & Maya",
+        timestamp,
+        Timestamp: timestamp,
+        name,
+        email,
+        guests: count,
+        attendance,
+        notes,
+        submittedAt: timestamp
+      };
+
+      rsvpSubmitBtn.disabled = true;
+      rsvpSubmitBtn.textContent = 'Sending RSVP...';
+
+      try {
+        await fetch(RSVP_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        document.getElementById('conf-name').textContent = name || 'Guest';
+        document.getElementById('conf-status').textContent =
+          attendance === 'Joyfully Accepts'
+            ? `Status: Joyfully Accepts (${count} ${count === '1' ? 'Guest' : 'Guests'})`
+            : 'Status: Regretfully Declines — You will be missed!';
+
+        rsvpForm.classList.add('hidden');
+        rsvpConfirmation.classList.remove('hidden');
+      } catch (err) {
+        rsvpError.textContent = 'Could not send RSVP right now. Please try again in a moment.';
+        rsvpError.classList.remove('hidden');
+      } finally {
+        rsvpSubmitBtn.disabled = false;
+        rsvpSubmitBtn.textContent = 'Confirm RSVP';
+      }
+    });
+
+    resetRsvpBtn.addEventListener('click', () => {
+      rsvpConfirmation.classList.add('hidden');
+      rsvpForm.classList.remove('hidden');
+    });
+
+    // 7. VENUE MAP MODAL
+    function toggleMapModal(show) {
+      const modal = document.getElementById('map-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // 8. INTERSECTION OBSERVER FOR EDITORIAL SCROLL REVEALS
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-section').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
