@@ -3,1566 +3,1235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0284c7" />
-  <title>Dental Clinic | Gentle & Modern Dental Care</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="images/logo.png" />
+  <title>LIAM &amp; MAYA — Interactive Wedding Microsite</title>
 
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Cormorant Garamond (Display Serif) & Montserrat (Editorial Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
           colors: {
-            brand: {
-              50: '#f0f9ff',
-              100: '#e0f2fe',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              700: '#0369a1',
-              800: '#1e40af',
-              900: '#1e3a8a',
-            }
+            forest: {
+              DEFAULT: '#1D331B',
+              dark: '#152614',
+              deeper: '#0F1C0E',
+              light: '#274224',
+            },
+            champagne: {
+              DEFAULT: '#B5946B',
+              light: '#CCAFA8',
+              bright: '#D4B68C',
+              muted: 'rgba(181, 148, 107, 0.35)',
+            },
+            sage: '#9EA899',
+            cream: '#E5DFD3',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          letterSpacing: {
+            editorial: '0.25em',
+            wideplus: '0.18em',
           }
         }
       }
-    }
+    };
   </script>
+
   <style>
-    body { background-color: #f8fafc; color: #1e293b; }
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    /* Base Aesthetic & Custom Scrollbar */
+    body {
+      background-color: #1D331B;
+      color: #E5DFD3;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
     }
-    .service-card {
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+    ::-webkit-scrollbar {
+      width: 8px;
     }
-    .service-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px -8px rgba(2, 132, 199, 0.14);
+    ::-webkit-scrollbar-track {
+      background: #152614;
     }
-    .service-card.selected {
-      border-color: #0284c7;
-      background-color: #f0f9ff;
-      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.22);
+    ::-webkit-scrollbar-thumb {
+      background: #B5946B;
+      border-radius: 4px;
     }
-    @media print {
-      body * { visibility: hidden; }
-      #printableReport, #printableReport * { visibility: visible; }
-      #printableReport { position: absolute; left: 0; top: 0; width: 100%; }
+
+    /* Subtle Botanical Paper Texture Overlay */
+    .botanical-texture {
+      background-image: radial-gradient(rgba(181, 148, 107, 0.06) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    /* ============================================================
+       SIGNATURE OPENING POUCH / ENVELOPE GATE (3D FLAP ANIMATION)
+       ============================================================ */
+    #envelope-gate {
+      perspective: 1800px;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+
+    #envelope-gate.gate-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(92vw, 540px);
+      height: min(68vh, 380px);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-body {
+      position: relative;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #1a2f18 0%, #122111 100%);
+      border: 1px solid rgba(181, 148, 107, 0.55);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(0, 0, 0, 0.35);
+      border-radius: 6px;
+      overflow: visible;
+      transform-style: preserve-3d;
+    }
+
+    /* Inner Invitation Card that slides upward when flap opens */
+    .envelope-card {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 10%;
+      bottom: 8%;
+      background: #1D331B;
+      border: 1px solid #B5946B;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 2;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .envelope-wrapper.is-open .envelope-card {
+      transform: translateY(-44%);
+    }
+
+    /* Front Pocket Flaps (Left, Right, Bottom) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 6px;
+      background:
+        linear-gradient(152deg, #182b16 49.5%, rgba(181, 148, 107, 0.35) 50%, transparent 50.5%),
+        linear-gradient(208deg, #182b16 49.5%, rgba(181, 148, 107, 0.35) 50%, transparent 50.5%),
+        linear-gradient(0deg, #152614 0%, #1c311a 100%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+      border-top: 1px solid rgba(181, 148, 107, 0.4);
+    }
+
+    /* Top Triangular Flap with realistic hinge & shadow */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(180deg, #254022 0%, #172915 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+      z-index: 4;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Subtle gold border line along the triangular flap edge */
+    .envelope-flap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(181, 148, 107, 0.55), transparent 55%, rgba(181, 148, 107, 0.55));
+      clip-path: polygon(0 0, 100% 0, 50% 100%, 0 0, 100% 0, 50% calc(100% - 2px), calc(100% - 2px) 2px, 2px 2px, 50% calc(100% - 2px));
+      pointer-events: none;
+    }
+
+    /* Gentle hover tilt before opening */
+    .envelope-wrapper:not(.is-open):hover .envelope-flap {
+      transform: rotateX(14deg);
+    }
+
+    /* Full flap swing when opened */
+    .envelope-wrapper.is-open .envelope-flap {
+      transform: rotateX(172deg);
+      filter: drop-shadow(0 -6px 12px rgba(0, 0, 0, 0.3));
+      z-index: 1;
+    }
+
+    /* Wax Seal Button */
+    .wax-seal-btn {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrapper.is-open .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -85%) scale(0.75);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       ARCHITECTURAL IMAGE SLOT ("BUTAS") STYLING
+       ============================================================ */
+    .photo-slot {
+      position: relative;
+      background-color: #152614;
+      border: 1px dashed rgba(181, 148, 107, 0.55);
+      overflow: hidden;
+      transition: border-color 0.35s ease, transform 0.4s ease;
+    }
+
+    .photo-slot:hover {
+      border-color: #B5946B;
+    }
+
+    .photo-slot img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+
+    /* Placeholder UI visible when image file isn't placed in ./images/ yet */
+    .slot-blueprint {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      background:
+        linear-gradient(to right, rgba(181, 148, 107, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(181, 148, 107, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s ease-out, transform 0.85s ease-out;
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Wedding Party Grayscale-to-Color Editorial Hover */
+    .party-photo {
+      filter: grayscale(100%) contrast(1.06);
+    }
+    .group:hover .party-photo {
+      filter: grayscale(0%) contrast(1);
+      transform: scale(1.04);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-brand-100 selection:text-brand-900">
+<body class="botanical-texture antialiased selection:bg-champagne selection:text-forest-dark">
 
-  <!-- Offline Status Banner -->
-  <div id="offlineBanner" class="hidden bg-amber-500 text-white text-xs font-medium text-center py-2 px-4 sticky top-0 z-50">
-    Offline Mode: Weak or no internet connection. Changes are saved locally on your device and will sync automatically once online.
-  </div>
+  <!-- =====================================================================
+       0. SIGNATURE OPENING POUCH / ENVELOPE GATE
+       ===================================================================== -->
+  <div id="envelope-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-forest-deeper/95 backdrop-blur-md px-4">
+    <p class="font-sans text-[11px] uppercase tracking-editorial text-champagne/80 mb-6 animate-pulse">
+      You Are Cordially Invited
+    </p>
 
-  <!-- Sticky Navigation -->
-  <header class="glass-nav sticky top-0 z-40 border-b border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Logo + Business Name side by side -->
-      <a href="#" onclick="handleBrandTap(event)" class="flex items-center gap-2.5 min-w-0 select-none">
-        <img
-          id="clinicLogo"
-          src="images/logo.png"
-          alt="Dental Clinic Logo"
-          class="h-10 w-auto max-w-[140px] object-contain shrink-0"
-          onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');"
-        />
-        <div id="logoFallback" class="hidden w-9 h-9 rounded-xl bg-brand-600 text-white items-center justify-center shadow-sm shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5c-2.5 0-4.5 1.8-4.5 4.2 0 1.4.6 2.6 1 3.9.5 1.6.7 3.9 1.7 3.9.9 0 1.1-1.9 1.8-1.9s.9 1.9 1.8 1.9c1 0 1.2-2.3 1.7-3.9.4-1.3 1-2.5 1-3.9 0-2.4-2-4.2-4.5-4.2z"/>
-          </svg>
+    <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open Wedding Invitation Envelope">
+      <div class="envelope-body">
+        <!-- Inner Card -->
+        <div class="envelope-card rounded">
+          <span class="font-sans text-[10px] uppercase tracking-editorial text-sage mb-2">Together With Their Families</span>
+          <h2 class="font-serif text-3xl sm:text-4xl tracking-editorial text-champagne uppercase">LIAM &amp; MAYA</h2>
+          <div class="w-16 h-[1px] bg-champagne/60 my-3"></div>
+          <p class="font-sans text-xs tracking-wideplus text-cream/90 uppercase">October 24, 2027 &bull; Balesin Island</p>
         </div>
-        <span class="text-xs sm:text-sm text-slate-700 font-semibold truncate">Modern Care & Aesthetics</span>
-      </a>
 
-      <!-- Right Actions & Navigation (Clients only see Appointment & My Appointments) -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="installAppBtn" type="button" onclick="triggerInstallApp()"
-          class="hidden items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-3 py-2 rounded-xl transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
-          </svg>
-          <span>Install App</span>
-        </button>
+        <!-- Front Pocket -->
+        <div class="envelope-pocket"></div>
 
-        <button type="button" onclick="switchView('home')" id="navHomeBtn"
-          class="text-xs sm:text-sm font-medium px-3 py-2 rounded-xl bg-brand-50 text-brand-700 transition">
-          Appointment
-        </button>
+        <!-- Top Flap -->
+        <div class="envelope-flap"></div>
 
-        <button type="button" onclick="switchView('customer')" id="navCustomerBtn"
-          class="text-xs sm:text-sm font-medium px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 transition">
-          My Appointments
-        </button>
-
-        <button type="button" onclick="switchView('admin')" id="navAdminBtn"
-          class="hidden text-xs sm:text-sm font-medium px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 transition">
-          Admin
+        <!-- Interactive Wax Seal Trigger -->
+        <button
+          id="open-envelope-btn"
+          type="button"
+          aria-label="Open Wedding Invitation"
+          class="wax-seal-btn group flex flex-col items-center focus:outline-none"
+        >
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#C8A679] via-[#A88459] to-[#7D603C] p-1 shadow-[0_10px_25px_rgba(0,0,0,0.65)] border border-[#E6CBA5]/50 transition-transform duration-300 group-hover:scale-105 flex items-center justify-center">
+            <div class="w-full h-full rounded-full border border-forest-dark/40 flex flex-col items-center justify-center">
+              <span class="font-serif text-xl sm:text-2xl font-semibold tracking-widest text-forest-deeper">L&amp;M</span>
+              <span class="font-sans text-[8px] uppercase tracking-widest text-forest-deeper/80 mt-0.5">Tap to Open</span>
+            </div>
+          </div>
         </button>
       </div>
     </div>
+
+    <button
+      id="skip-envelope-btn"
+      type="button"
+      class="mt-8 font-sans text-[11px] uppercase tracking-editorial text-sage hover:text-champagne transition-colors underline underline-offset-4"
+    >
+      Enter Microsite
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       1. STICKY EDITORIAL NAVIGATION
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-forest/95 backdrop-blur-md border-b border-champagne/20 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Monogram / Couple Name -->
+      <a href="#top" class="font-serif text-lg sm:text-xl tracking-editorial text-champagne uppercase hover:text-champagne-bright transition-colors">
+        LIAM &amp; MAYA
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center space-x-8 font-sans text-xs tracking-wideplus text-champagne/90">
+        <a href="#venue" class="hover:text-cream transition-colors">Venue</a>
+        <a href="#wedding-party" class="hover:text-cream transition-colors">Wedding Party</a>
+        <a href="#dress-code" class="hover:text-cream transition-colors">Dress Code</a>
+        <a href="#schedule" class="hover:text-cream transition-colors">Schedule</a>
+        <a href="#accommodations" class="hover:text-cream transition-colors">Accommodations</a>
+        <button
+          type="button"
+          onclick="openRsvpModal()"
+          class="border border-champagne px-5 py-2.5 text-champagne hover:bg-champagne hover:text-forest-dark transition-all duration-300 uppercase tracking-editorial text-[11px] font-medium rounded-sm"
+        >
+          RSVP
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex items-center gap-3 lg:hidden">
+        <button
+          type="button"
+          onclick="openRsvpModal()"
+          class="border border-champagne px-3.5 py-1.5 text-champagne text-[11px] uppercase tracking-widest rounded-sm"
+        >
+          RSVP
+        </button>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle Menu"
+          class="p-2 text-champagne hover:text-cream focus:outline-none"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-forest-dark border-b border-champagne/25 px-6 py-6 space-y-4 font-sans text-xs tracking-wideplus uppercase text-champagne">
+      <a href="#venue" class="block py-1.5 hover:text-cream mobile-nav-link">Venue</a>
+      <a href="#wedding-party" class="block py-1.5 hover:text-cream mobile-nav-link">Wedding Party</a>
+      <a href="#dress-code" class="block py-1.5 hover:text-cream mobile-nav-link">Dress Code</a>
+      <a href="#schedule" class="block py-1.5 hover:text-cream mobile-nav-link">Schedule</a>
+      <a href="#accommodations" class="block py-1.5 hover:text-cream mobile-nav-link">Accommodations</a>
+      <a href="#rsvp-section" class="block py-1.5 hover:text-cream mobile-nav-link">RSVP Form</a>
+    </div>
   </header>
 
-  <!-- ==================== VIEW 1: HOMEPAGE & BOOKING ==================== -->
-  <main id="viewHome">
-    <!-- Hero & Clinic Info -->
-    <section class="pt-8 pb-10 sm:pt-12 sm:pb-14 px-4 sm:px-6">
-      <div class="max-w-5xl mx-auto">
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm relative overflow-hidden">
-          <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-brand-50 pointer-events-none"></div>
-          <div class="relative z-10 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-xs font-medium mb-4">
-              <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-              Real-Time Slot Availability · Instant QR Pass
-            </div>
-            <h1 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
-              Healthy, confident smiles made simple and stress-free.
-            </h1>
-            <p class="mt-3.5 text-slate-600 text-base leading-relaxed">
-              Welcome to <strong>Dental Clinic</strong>. Book your dental appointment online, manage or reschedule your visit anytime, and enjoy seamless QR check-in upon arrival.
+  <!-- =====================================================================
+       2. HERO SECTION & SIGNATURE LIVE COUNTDOWN
+       ===================================================================== -->
+  <main id="top">
+    <!-- Full-Bleed Couple Hero Image Slot ("Butas" 01) -->
+    <section class="w-full max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-8 pt-0 sm:pt-4">
+      <div class="photo-slot w-full aspect-[16/10] sm:aspect-[16/8] lg:aspect-[21/9] rounded-none sm:rounded-sm shadow-2xl">
+        <img
+          src="./images/hero-couple.jpg"
+          alt="Liam and Maya Golden Hour Portrait"
+          onerror="this.style.display='none'"
+        />
+        <!-- Architectural Placeholder Blueprint -->
+        <div class="slot-blueprint">
+          <svg class="w-10 h-10 text-champagne/70 mb-3" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span class="font-serif text-lg sm:text-xl tracking-wideplus text-champagne uppercase">Hero Couple Photo Slot</span>
+          <code class="mt-1.5 px-3 py-1 bg-forest/90 border border-champagne/40 rounded text-[11px] sm:text-xs text-cream font-mono">
+            ./images/hero-couple.jpg
+          </code>
+          <span class="mt-2 font-sans text-[11px] text-sage">Recommended: Landscape Golden-Hour Photo (1920 &times; 900px)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Title Block & Signature Countdown -->
+    <section class="max-w-3xl mx-auto px-6 py-16 sm:py-24 text-center reveal-section">
+      <h1 class="font-serif text-4xl sm:text-6xl tracking-[0.28em] text-champagne uppercase font-normal">
+        LIAM
+      </h1>
+
+      <!-- Horizontal Champagne Divider with Ampersand -->
+      <div class="flex items-center justify-center gap-6 my-5 sm:my-6">
+        <span class="h-[1px] w-24 sm:w-36 bg-champagne/60"></span>
+        <span class="font-serif italic text-xl sm:text-2xl text-champagne">&amp;</span>
+        <span class="h-[1px] w-24 sm:w-36 bg-champagne/60"></span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl tracking-[0.28em] text-champagne uppercase font-normal">
+        MAYA
+      </h1>
+
+      <p class="mt-8 font-sans text-xs sm:text-sm tracking-[0.32em] text-champagne/90 uppercase">
+        OCTOBER 24, 2027
+      </p>
+
+      <!-- Signature Live Countdown Timer -->
+      <div class="mt-10 grid grid-cols-4 gap-2.5 sm:gap-5 max-w-lg mx-auto">
+        <div class="bg-forest-dark/90 border border-champagne/35 py-3.5 px-2 rounded-sm">
+          <span id="cd-days" class="block font-serif text-2xl sm:text-4xl text-champagne">000</span>
+          <span class="font-sans text-[9px] sm:text-[10px] uppercase tracking-editorial text-sage mt-1 block">Days</span>
+        </div>
+        <div class="bg-forest-dark/90 border border-champagne/35 py-3.5 px-2 rounded-sm">
+          <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl text-champagne">00</span>
+          <span class="font-sans text-[9px] sm:text-[10px] uppercase tracking-editorial text-sage mt-1 block">Hours</span>
+        </div>
+        <div class="bg-forest-dark/90 border border-champagne/35 py-3.5 px-2 rounded-sm">
+          <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl text-champagne">00</span>
+          <span class="font-sans text-[9px] sm:text-[10px] uppercase tracking-editorial text-sage mt-1 block">Mins</span>
+        </div>
+        <div class="bg-forest-dark/90 border border-champagne/35 py-3.5 px-2 rounded-sm">
+          <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl text-champagne">00</span>
+          <span class="font-sans text-[9px] sm:text-[10px] uppercase tracking-editorial text-sage mt-1 block">Secs</span>
+        </div>
+      </div>
+
+      <!-- Primary RSVP CTA Button -->
+      <div class="mt-10">
+        <button
+          type="button"
+          onclick="openRsvpModal()"
+          class="border border-champagne px-8 py-3.5 font-sans text-xs tracking-wideplus text-champagne hover:bg-champagne hover:text-forest-dark transition-all duration-300 rounded-sm"
+        >
+          RSVP by September 1, 2027
+        </button>
+      </div>
+
+      <div class="w-14 h-[1px] bg-champagne/50 mx-auto my-10"></div>
+
+      <!-- Welcome Note -->
+      <div class="space-y-5 font-sans text-xs sm:text-sm leading-relaxed text-champagne/90 max-w-xl mx-auto font-light">
+        <p>
+          Welcome to our Interactive Wedding Microsite! Find out all the details for our big day below. If you have any questions please don&rsquo;t hesitate to ask us.
+        </p>
+        <p class="text-sage">
+          As this is an adults-only event, we kindly ask that you leave the kiddies at home.
+        </p>
+      </div>
+
+      <div class="w-14 h-[1px] bg-champagne/50 mx-auto mt-10"></div>
+    </section>
+
+    <!-- =====================================================================
+         3. VENUE SECTION (3-COLUMN EDITORIAL + BESPOKE CREST)
+         ===================================================================== -->
+    <section id="venue" class="max-w-6xl mx-auto px-6 py-16 sm:py-24 reveal-section">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-serif text-3xl sm:text-5xl tracking-[0.26em] text-champagne uppercase">
+          VENUE
+        </h2>
+        <p class="mt-6 font-sans text-xs sm:text-sm leading-7 text-champagne/90 font-light">
+          Welcome to Balesin Island&rsquo;s vibrant destination for Asian Mediterranean food and cocktails. Balesin Island is located at
+          <button
+            type="button"
+            onclick="toggleMapModal(true)"
+            class="underline underline-offset-4 text-champagne hover:text-cream transition-colors font-normal"
+          >
+            Lamon Bay, Polillo
+          </button>
+          in Quezon Province.
+        </p>
+      </div>
+
+      <!-- 3-Column Venue Showcase -->
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <!-- Left Vertical Photo Slot ("Butas" 02) -->
+        <div class="photo-slot w-full aspect-[3/4] rounded-sm shadow-xl">
+          <img
+            src="./images/venue-left.jpg"
+            alt="Orchard Restaurant Interior Bar"
+            onerror="this.style.display='none'"
+          />
+          <div class="slot-blueprint">
+            <span class="font-serif text-base tracking-wideplus text-champagne uppercase">Venue Left Photo</span>
+            <code class="mt-1.5 px-2.5 py-1 bg-forest/90 border border-champagne/40 rounded text-[11px] text-cream font-mono">
+              ./images/venue-left.jpg
+            </code>
+            <span class="mt-1.5 font-sans text-[10px] text-sage">Portrait 3:4 (800 &times; 1067px)</span>
+          </div>
+        </div>
+
+        <!-- Center Bespoke Botanical Arch Emblem (SVG) -->
+        <div class="flex flex-col items-center justify-center py-6 px-4">
+          <svg class="w-56 sm:w-64 h-auto text-champagne" viewBox="0 0 260 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer Botanical Arch Frame -->
+            <path d="M20 320V130C20 69.2487 69.2487 20 130 20C190.751 20 240 69.2487 240 130V320" stroke="currentColor" stroke-width="1.6"/>
+            <!-- Geometric Canopy Lines -->
+            <path d="M130 50V255" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M122 65V255H92" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M138 65V255H168" stroke="currentColor" stroke-width="1.5"/>
+            <!-- Left Branch Geometry -->
+            <path d="M122 110L82 70V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M122 135L70 83V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M122 160L58 96V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M122 185L46 109V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M110 220V155L82 127" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M98 220V172L70 144" stroke="currentColor" stroke-width="1.5"/>
+            <!-- Right Branch Geometry -->
+            <path d="M138 110L178 70V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M138 135L190 83V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M138 160L202 96V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M138 185L214 109V220" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M150 220V155L178 127" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M162 220V172L190 144" stroke="currentColor" stroke-width="1.5"/>
+            <!-- Diamond Blossom Accents -->
+            <g fill="currentColor">
+              <polygon points="46,232 49,235 46,238 43,235"/>
+              <polygon points="58,232 61,235 58,238 55,235"/>
+              <polygon points="70,232 73,235 70,238 67,235"/>
+              <polygon points="82,232 85,235 82,238 79,235"/>
+              <polygon points="94,232 97,235 94,238 91,235"/>
+              <polygon points="106,232 109,235 106,238 103,235"/>
+              <polygon points="154,232 157,235 154,238 151,235"/>
+              <polygon points="166,232 169,235 166,238 163,235"/>
+              <polygon points="178,232 181,235 178,238 175,235"/>
+              <polygon points="190,232 193,235 190,238 187,235"/>
+              <polygon points="202,232 205,235 202,238 199,235"/>
+              <polygon points="214,232 217,235 214,238 211,235"/>
+            </g>
+            <!-- Balesin Island -->
+            <text x="130" y="295" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="22" letter-spacing="10">Balesin Island</text>
+          </svg>
+
+          <button
+            type="button"
+            onclick="toggleMapModal(true)"
+            class="mt-2 font-sans text-[11px] uppercase tracking-editorial text-sage hover:text-champagne transition-colors flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <span>View Location &amp; Map</span>
+          </button>
+        </div>
+
+        <!-- Right Vertical Photo Slot ("Butas" 03) -->
+        <div class="photo-slot w-full aspect-[3/4] rounded-sm shadow-xl">
+          <img
+            src="./images/venue-right.jpg"
+            alt="Orchard Restaurant Dining Lounge"
+            onerror="this.style.display='none'"
+          />
+          <div class="slot-blueprint">
+            <span class="font-serif text-base tracking-wideplus text-champagne uppercase">Venue Right Photo</span>
+            <code class="mt-1.5 px-2.5 py-1 bg-forest/90 border border-champagne/40 rounded text-[11px] text-cream font-mono">
+              ./images/venue-right.jpg
+            </code>
+            <span class="mt-1.5 font-sans text-[10px] text-sage">Portrait 3:4 (800 &times; 1067px)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. WEDDING PARTY (8 CIRCULAR EDITORIAL PORTRAIT SLOTS)
+         ===================================================================== -->
+    <section id="wedding-party" class="max-w-6xl mx-auto px-6 py-16 sm:py-24 reveal-section">
+      <div class="text-center">
+        <h2 class="font-serif text-3xl sm:text-5xl tracking-[0.26em] text-champagne uppercase">
+          WEDDING PARTY
+        </h2>
+        <p class="mt-3 font-sans text-xs tracking-wideplus text-sage uppercase">
+          The dearest friends and family standing closest to Liam &amp; Maya
+        </p>
+      </div>
+
+      <!-- 4-Column Responsive Grid -->
+      <div id="wedding-party-grid" class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12">
+        <!-- Rendered cleanly via JavaScript below for maintainability -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. INTERACTIVE DRESS CODE & PALETTE SWATCHES
+         ===================================================================== -->
+    <section id="dress-code" class="max-w-4xl mx-auto px-6 py-16 sm:py-24 text-center reveal-section">
+      <h2 class="font-serif text-3xl sm:text-5xl tracking-[0.26em] text-champagne uppercase">
+        DRESS CODE
+      </h2>
+      <p class="mt-6 font-sans text-xs sm:text-sm leading-7 text-champagne/90 font-light max-w-2xl mx-auto">
+        Please help us create our vision by wearing <strong class="font-medium text-cream">soft neutral colours</strong> (some examples below). Anything from cocktail dress to formal attire fits our vision.
+      </p>
+
+      <!-- 8 Circular Interactive Swatches -->
+      <div id="swatch-container" class="mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+        <!-- Swatches injected via JS -->
+      </div>
+
+      <!-- Interactive Swatch Guidance Card -->
+      <div id="swatch-preview-card" class="mt-8 max-w-md mx-auto bg-forest-dark/90 border border-champagne/35 px-6 py-4 rounded-sm transition-all duration-300">
+        <div class="flex items-center justify-center gap-3">
+          <span id="swatch-dot" class="w-3.5 h-3.5 rounded-full border border-cream/30" style="background-color: #B39D8D;"></span>
+          <span id="swatch-title" class="font-serif text-lg tracking-wideplus text-champagne uppercase">Warm Taupe</span>
+        </div>
+        <p id="swatch-desc" class="mt-1.5 font-sans text-xs text-sage font-light">
+          Click or tap any colour swatch above to view attire pairing suggestions.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. ALTERNATING VERTICAL TIMELINE SCHEDULE
+         ===================================================================== -->
+    <section id="schedule" class="max-w-5xl mx-auto px-6 py-16 sm:py-24 reveal-section">
+      <h2 class="font-serif text-3xl sm:text-5xl tracking-[0.26em] text-champagne uppercase text-center">
+        SCHEDULE
+      </h2>
+
+      <div class="relative mt-16">
+        <!-- Center Vertical Champagne Line (Desktop) / Left Line (Mobile) -->
+        <div class="hidden md:block absolute left-1/2 top-2 bottom-2 w-[1px] bg-champagne/60 -translate-x-1/2"></div>
+        <div class="md:hidden absolute left-4 top-2 bottom-2 w-[1px] bg-champagne/60"></div>
+
+        <!-- Timeline Item 1: Welcome Drink -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 pl-10 md:pl-0">
+          <!-- Center Node -->
+          <span class="hidden md:block absolute left-1/2 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+          <span class="md:hidden absolute left-4 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+
+          <div class="md:text-right">
+            <h3 class="font-serif text-xl sm:text-2xl tracking-wideplus text-champagne uppercase">WELCOME DRINK</h3>
+            <p class="mt-2 font-sans text-xs sm:text-sm text-champagne/80 tracking-widest">5:00pm</p>
+            <p class="mt-3 font-sans text-xs sm:text-sm text-champagne/90 font-light">
+              Have a drink (or two) before things get mushy.
             </p>
-
-            <!-- Clinic Metadata Pills -->
-            <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-              <div class="flex items-start gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                  </svg>
-                </div>
-                <div>
-                  <p class="font-medium text-slate-900">Operating Hours</p>
-                  <p class="text-slate-500 text-xs mt-0.5">Mon – Sat: 9:00 AM – 6:00 PM</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
-                  </svg>
-                </div>
-                <div>
-                  <p class="font-medium text-slate-900">Contact Number</p>
-                  <p class="text-slate-500 text-xs mt-0.5">0917-123-4567 / (02) 8123-4567</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
-                  </svg>
-                </div>
-                <div>
-                  <p class="font-medium text-slate-900">Clinic Location</p>
-                  <p class="text-slate-500 text-xs mt-0.5">2F Wellness Plaza, Ortigas Ave.</p>
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Services Section -->
-    <section id="services" class="pb-12 px-4 sm:px-6">
-      <div class="max-w-5xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-brand-700">Step 1 · Select Treatment</span>
-            <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">Dental Services & Rates</h2>
+            <div class="photo-slot w-full max-w-sm aspect-[16/10] rounded-sm shadow-lg">
+              <img src="./images/schedule-1.jpg" alt="Welcome Signature Cocktails" onerror="this.style.display='none'" />
+              <div class="slot-blueprint">
+                <span class="font-serif text-sm tracking-wideplus text-champagne uppercase">Schedule Photo 01</span>
+                <code class="mt-1 px-2 py-0.5 bg-forest/90 border border-champagne/40 rounded text-[10px] text-cream font-mono">./images/schedule-1.jpg</code>
+              </div>
+            </div>
           </div>
-          <p class="text-sm text-slate-500">Tap a service below to auto-fill your appointment form.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="servicesGrid">
-          <button type="button" onclick="selectService('Teeth Cleaning (₱800 · 30 mins)', this)"
-            class="service-card text-left bg-white p-5 rounded-2xl border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <h3 class="font-display font-semibold text-slate-900 text-lg group-hover:text-brand-700 transition">Teeth Cleaning</h3>
-                <span class="font-display font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-lg text-sm shrink-0">₱800</span>
-              </div>
-              <p class="text-sm text-slate-500 mt-2 leading-relaxed">
-                Gentle ultrasonic scaling and polishing to remove plaque, tartar, and surface stains.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span class="font-medium">⏱ 30 Minutes</span>
-              <span class="text-brand-600 font-medium group-hover:translate-x-0.5 transition-transform">Select →</span>
-            </div>
-          </button>
+        <!-- Timeline Item 2: Ceremony -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 pl-10 md:pl-0">
+          <span class="hidden md:block absolute left-1/2 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+          <span class="md:hidden absolute left-4 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
 
-          <button type="button" onclick="selectService('Tooth Extraction (₱1,200 · 45 mins)', this)"
-            class="service-card text-left bg-white p-5 rounded-2xl border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <h3 class="font-display font-semibold text-slate-900 text-lg group-hover:text-brand-700 transition">Tooth Extraction</h3>
-                <span class="font-display font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-lg text-sm shrink-0">₱1,200</span>
+          <div class="order-2 md:order-1 flex md:justify-end">
+            <div class="photo-slot w-full max-w-sm aspect-[16/10] rounded-sm shadow-lg">
+              <img src="./images/schedule-2.jpg" alt="Botanical Ceremony Setting" onerror="this.style.display='none'" />
+              <div class="slot-blueprint">
+                <span class="font-serif text-sm tracking-wideplus text-champagne uppercase">Schedule Photo 02</span>
+                <code class="mt-1 px-2 py-0.5 bg-forest/90 border border-champagne/40 rounded text-[10px] text-cream font-mono">./images/schedule-2.jpg</code>
               </div>
-              <p class="text-sm text-slate-500 mt-2 leading-relaxed">
-                Safe, painless removal of damaged or problematic teeth with local anesthesia and aftercare guide.
-              </p>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span class="font-medium">⏱ 45 Minutes</span>
-              <span class="text-brand-600 font-medium group-hover:translate-x-0.5 transition-transform">Select →</span>
-            </div>
-          </button>
+          </div>
 
-          <button type="button" onclick="selectService('Braces Consultation (₱500 · 30 mins)', this)"
-            class="service-card text-left bg-white p-5 rounded-2xl border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <h3 class="font-display font-semibold text-slate-900 text-lg group-hover:text-brand-700 transition">Braces Consultation</h3>
-                <span class="font-display font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-lg text-sm shrink-0">₱500</span>
-              </div>
-              <p class="text-sm text-slate-500 mt-2 leading-relaxed">
-                Full bite assessment, orthodontic treatment roadmap, and flexible installment plan options.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span class="font-medium">⏱ 30 Minutes</span>
-              <span class="text-brand-600 font-medium group-hover:translate-x-0.5 transition-transform">Select →</span>
-            </div>
-          </button>
+          <div class="order-1 md:order-2 md:text-left">
+            <h3 class="font-serif text-xl sm:text-2xl tracking-wideplus text-champagne uppercase">CEREMONY</h3>
+            <p class="mt-2 font-sans text-xs sm:text-sm text-champagne/80 tracking-widest">5:30pm</p>
+            <p class="mt-3 font-sans text-xs sm:text-sm text-champagne/90 font-light">
+              We&rsquo;ll make it official!
+            </p>
+          </div>
+        </div>
 
-          <button type="button" onclick="selectService('Root Canal (₱4,500 · 60 mins)', this)"
-            class="service-card text-left bg-white p-5 rounded-2xl border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <h3 class="font-display font-semibold text-slate-900 text-lg group-hover:text-brand-700 transition">Root Canal</h3>
-                <span class="font-display font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-lg text-sm shrink-0">₱4,500</span>
+        <!-- Timeline Item 3: Cocktail Reception -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 pl-10 md:pl-0">
+          <span class="hidden md:block absolute left-1/2 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+          <span class="md:hidden absolute left-4 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+
+          <div class="md:text-right">
+            <h3 class="font-serif text-xl sm:text-2xl tracking-wideplus text-champagne uppercase">COCKTAIL RECEPTION</h3>
+            <p class="mt-2 font-sans text-xs sm:text-sm text-champagne/80 tracking-widest">6:00pm</p>
+            <p class="mt-3 font-sans text-xs sm:text-sm text-champagne/90 font-light">
+              Enjoy delicious hors d&rsquo;oeuvres and drinks from the open bar.
+            </p>
+          </div>
+
+          <div>
+            <div class="photo-slot w-full max-w-sm aspect-[16/10] rounded-sm shadow-lg">
+              <img src="./images/schedule-3.jpg" alt="Asian Mediterranean Hors d'Oeuvres" onerror="this.style.display='none'" />
+              <div class="slot-blueprint">
+                <span class="font-serif text-sm tracking-wideplus text-champagne uppercase">Schedule Photo 03</span>
+                <code class="mt-1 px-2 py-0.5 bg-forest/90 border border-champagne/40 rounded text-[10px] text-cream font-mono">./images/schedule-3.jpg</code>
               </div>
-              <p class="text-sm text-slate-500 mt-2 leading-relaxed">
-                Restorative endodontic care to relieve tooth pain and preserve your natural tooth structure.
-              </p>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span class="font-medium">⏱ 60 Minutes</span>
-              <span class="text-brand-600 font-medium group-hover:translate-x-0.5 transition-transform">Select →</span>
+          </div>
+        </div>
+
+        <!-- Timeline Item 4: Speeches & First Dance -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 pl-10 md:pl-0">
+          <span class="hidden md:block absolute left-1/2 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+          <span class="md:hidden absolute left-4 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+
+          <div class="order-2 md:order-1 flex md:justify-end">
+            <div class="photo-slot w-full max-w-sm aspect-[16/10] rounded-sm shadow-lg">
+              <img src="./images/schedule-4.jpg" alt="Evening Bar & Chandeliers" onerror="this.style.display='none'" />
+              <div class="slot-blueprint">
+                <span class="font-serif text-sm tracking-wideplus text-champagne uppercase">Schedule Photo 04</span>
+                <code class="mt-1 px-2 py-0.5 bg-forest/90 border border-champagne/40 rounded text-[10px] text-cream font-mono">./images/schedule-4.jpg</code>
+              </div>
             </div>
-          </button>
+          </div>
+
+          <div class="order-1 md:order-2 md:text-left">
+            <h3 class="font-serif text-xl sm:text-2xl tracking-wideplus text-champagne uppercase">SPEECHES &amp; FIRST DANCE</h3>
+            <p class="mt-2 font-sans text-xs sm:text-sm text-champagne/80 tracking-widest">7:30pm</p>
+            <p class="mt-3 font-sans text-xs sm:text-sm text-champagne/90 font-light">
+              Hear a few tales and watch us dance awkwardly.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 5: Party! -->
+        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center pl-10 md:pl-0">
+          <span class="hidden md:block absolute left-1/2 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+          <span class="md:hidden absolute left-4 top-6 w-3 h-3 rounded-full bg-forest border-2 border-champagne -translate-x-1/2 z-10"></span>
+
+          <div class="md:text-right">
+            <h3 class="font-serif text-xl sm:text-2xl tracking-wideplus text-champagne uppercase">PARTY!</h3>
+            <p class="mt-2 font-sans text-xs sm:text-sm text-champagne/80 tracking-widest">9:00pm</p>
+            <p class="mt-3 font-sans text-xs sm:text-sm text-champagne/90 font-light">
+              Wear your dancing shoes!
+            </p>
+          </div>
+
+          <div>
+            <div class="photo-slot w-full max-w-sm aspect-[16/10] rounded-sm shadow-lg">
+              <img src="./images/schedule-5.jpg" alt="Late Night Celebration" onerror="this.style.display='none'" />
+              <div class="slot-blueprint">
+                <span class="font-serif text-sm tracking-wideplus text-champagne uppercase">Schedule Photo 05</span>
+                <code class="mt-1 px-2 py-0.5 bg-forest/90 border border-champagne/40 rounded text-[10px] text-cream font-mono">./images/schedule-5.jpg</code>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Appointment Form Section -->
-    <section id="book" class="pb-20 px-4 sm:px-6">
-      <div class="max-w-3xl mx-auto">
-        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10">
-          <div class="mb-7">
-            <span class="text-xs font-semibold uppercase tracking-wider text-brand-700">Step 2 · Patient Details</span>
-            <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">Book Your Appointment</h2>
-            <p class="text-sm text-slate-500 mt-1">Occupied time slots are automatically hidden to prevent double booking.</p>
+    <!-- =====================================================================
+         7. ACCOMMODATIONS & REGISTRY NOTES
+         ===================================================================== -->
+    <section id="accommodations" class="max-w-5xl mx-auto px-6 py-16 sm:py-24 reveal-section">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Accommodations Card -->
+        <div class="bg-forest-dark/90 border border-champagne/30 p-8 sm:p-10 text-center rounded-sm">
+          <h3 class="font-serif text-2xl sm:text-3xl tracking-editorial text-champagne uppercase">
+            ACCOMMODATIONS
+          </h3>
+          <div class="w-12 h-[1px] bg-champagne/50 mx-auto my-5"></div>
+          <p class="font-sans text-xs sm:text-sm leading-7 text-champagne/90 font-light">
+            A preferred guest room block has been reserved at <strong class="text-cream font-medium">Balesin Hotel</strong>, located just a 6-minute walk from Main Hall. Mention the <span class="italic">Liam &amp; Maya Wedding</span> when booking.
+          </p>
+        </div>
+
+        <!-- Registry Card -->
+        <div class="bg-forest-dark/90 border border-champagne/30 p-8 sm:p-10 text-center rounded-sm">
+          <h3 class="font-serif text-2xl sm:text-3xl tracking-editorial text-champagne uppercase">
+            REGISTRY
+          </h3>
+          <div class="w-12 h-[1px] bg-champagne/50 mx-auto my-5"></div>
+          <p class="font-sans text-xs sm:text-sm leading-7 text-champagne/90 font-light">
+            Your presence at our celebration is the greatest gift we could ask for. Should you wish to honour us with a gift, a wishing well for our honeymoon adventure will be available at the reception.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. SIGNATURE INTERACTIVE RSVP SECTION
+         ===================================================================== -->
+    <section id="rsvp-section" class="max-w-2xl mx-auto px-6 py-16 sm:py-24 reveal-section">
+      <div class="bg-forest-dark border border-champagne/40 p-8 sm:p-12 rounded-sm shadow-2xl">
+        <div class="text-center">
+          <span class="font-sans text-[10px] uppercase tracking-editorial text-sage">Kindly Respond</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl tracking-[0.26em] text-champagne uppercase">
+            RSVP
+          </h2>
+          <p class="mt-3 font-sans text-xs text-champagne/80 font-light">
+            Please confirm your attendance by September 1, 2027.
+          </p>
+        </div>
+
+        <!-- Interactive RSVP Form -->
+        <form id="inline-rsvp-form" class="mt-8 space-y-5 font-sans text-xs">
+          <div>
+            <label for="guest-name" class="block uppercase tracking-wideplus text-champagne/90 mb-2">Full Name *</label>
+            <input
+              id="guest-name"
+              type="text"
+              required
+              placeholder="e.g., Camille Santos"
+              class="w-full bg-forest border border-champagne/40 focus:border-champagne px-4 py-3 text-cream placeholder-sage/50 focus:outline-none rounded-sm"
+            />
           </div>
 
-          <form id="bookingForm" class="space-y-5">
-            <!-- Service Selection -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="service" class="block text-sm font-medium text-slate-700 mb-1.5">Dental Service <span class="text-rose-500">*</span></label>
-              <select id="service" name="service" required
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition">
-                <option value="" disabled selected>Choose a service...</option>
-                <option value="Teeth Cleaning (₱800 · 30 mins)">Teeth Cleaning — ₱800 (30 Minutes)</option>
-                <option value="Tooth Extraction (₱1,200 · 45 mins)">Tooth Extraction — ₱1,200 (45 Minutes)</option>
-                <option value="Braces Consultation (₱500 · 30 mins)">Braces Consultation — ₱500 (30 Minutes)</option>
-                <option value="Root Canal (₱4,500 · 60 mins)">Root Canal — ₱4,500 (60 Minutes)</option>
+              <label for="guest-email" class="block uppercase tracking-wideplus text-champagne/90 mb-2">Email Address *</label>
+              <input
+                id="guest-email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="w-full bg-forest border border-champagne/40 focus:border-champagne px-4 py-3 text-cream placeholder-sage/50 focus:outline-none rounded-sm"
+              />
+            </div>
+
+            <div>
+              <label for="guest-count" class="block uppercase tracking-wideplus text-champagne/90 mb-2">Party Size</label>
+              <select
+                id="guest-count"
+                class="w-full bg-forest border border-champagne/40 focus:border-champagne px-4 py-3 text-cream focus:outline-none rounded-sm"
+              >
+                <option value="1">1 Guest (Just Me)</option>
+                <option value="2">2 Guests (Couple)</option>
               </select>
             </div>
+          </div>
 
-            <!-- Preferred Date & Dynamic Slot Availability -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="preferredDate" class="block text-sm font-medium text-slate-700 mb-1.5">Preferred Date <span class="text-rose-500">*</span></label>
-                <input type="date" id="preferredDate" name="preferredDate" required
-                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
-              </div>
-
-              <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <label for="preferredTime" class="block text-sm font-medium text-slate-700">Available Time Slots <span class="text-rose-500">*</span></label>
-                  <span id="slotStatusBadge" class="text-[11px] font-medium text-brand-700">Checking slots...</span>
+          <!-- Attendance Radio Pills -->
+          <div>
+            <span class="block uppercase tracking-wideplus text-champagne/90 mb-2">Will You Be Joining Us? *</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="Joyfully Accepts" checked class="peer sr-only" />
+                <div class="border border-champagne/40 peer-checked:border-champagne peer-checked:bg-champagne peer-checked:text-forest-dark text-champagne py-3 px-4 text-center uppercase tracking-wider transition-all rounded-sm">
+                  Joyfully Accepts
                 </div>
-                <select id="preferredTime" name="preferredTime" required
-                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition">
-                  <option value="" disabled selected>Select available time...</option>
-                </select>
-              </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="Regretfully Declines" class="peer sr-only" />
+                <div class="border border-champagne/40 peer-checked:border-champagne peer-checked:bg-champagne peer-checked:text-forest-dark text-champagne py-3 px-4 text-center uppercase tracking-wider transition-all rounded-sm">
+                  Regretfully Declines
+                </div>
+              </label>
             </div>
+          </div>
 
-            <!-- Full Name -->
-            <div>
-              <label for="fullName" class="block text-sm font-medium text-slate-700 mb-1.5">Full Name <span class="text-rose-500">*</span></label>
-              <input type="text" id="fullName" name="fullName" placeholder="e.g., Juan Dela Cruz" required
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
-            </div>
+          <div>
+            <label for="guest-notes" class="block uppercase tracking-wideplus text-champagne/90 mb-2">Dietary Requirements or Song Request</label>
+            <textarea
+              id="guest-notes"
+              rows="3"
+              placeholder="Allergies, vegetarian preference, or a song that will get you on the dance floor..."
+              class="w-full bg-forest border border-champagne/40 focus:border-champagne px-4 py-3 text-cream placeholder-sage/50 focus:outline-none rounded-sm"
+            ></textarea>
+          </div>
 
-            <!-- Mobile Number & Email -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="mobileNumber" class="block text-sm font-medium text-slate-700 mb-1.5">Mobile Number <span class="text-rose-500">*</span></label>
-                <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="0917 123 4567" required
-                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
-              </div>
+          <p id="rsvp-error" class="hidden text-center text-xs text-amber-300 font-sans"></p>
 
-              <div>
-                <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">Email Address <span class="text-rose-500">*</span></label>
-                <input type="email" id="email" name="email" placeholder="juan@example.com" required
-                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
-              </div>
-            </div>
+          <button
+            id="rsvp-submit-btn"
+            type="submit"
+            class="w-full border border-champagne bg-champagne text-forest-dark hover:bg-transparent hover:text-champagne py-3.5 uppercase tracking-editorial font-medium transition-all duration-300 rounded-sm disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            Confirm RSVP
+          </button>
+        </form>
 
-            <!-- Message / Notes -->
-            <div>
-              <label for="message" class="block text-sm font-medium text-slate-700 mb-1.5">Message / Concerns <span class="text-slate-400 font-normal">(Optional)</span></label>
-              <textarea id="message" name="message" rows="3" placeholder="Any tooth sensitivity, questions, or special requests..."
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition"></textarea>
-            </div>
-
-            <!-- Submit Button -->
-            <div class="pt-2">
-              <button type="submit" id="submitBtn"
-                class="w-full bg-brand-600 hover:bg-brand-700 text-white font-display font-semibold py-3.5 px-6 rounded-xl shadow-md shadow-brand-600/20 transition flex items-center justify-center gap-2 text-base disabled:opacity-60 disabled:cursor-not-allowed">
-                <span id="btnText">Confirm Appointment Request</span>
-                <svg id="btnSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-              </button>
-              <p class="text-center text-xs text-slate-400 mt-3">
-                No upfront payment required. Pay at the clinic after your visit.
-              </p>
-            </div>
-          </form>
+        <!-- Confirmation Receipt (Hidden until submitted) -->
+        <div id="rsvp-confirmation" class="hidden mt-8 border border-champagne/60 bg-forest/90 p-6 text-center rounded-sm">
+          <div class="w-12 h-12 rounded-full border border-champagne mx-auto flex items-center justify-center text-champagne mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl tracking-wideplus text-champagne uppercase">Thank You, <span id="conf-name">Guest</span></h3>
+          <p id="conf-status" class="mt-2 font-sans text-xs text-cream/90"></p>
+          <p class="mt-3 font-sans text-[11px] text-sage">
+            Your response has been recorded for Liam &amp; Maya&rsquo;s celebration on October 24, 2027.
+          </p>
+          <button
+            type="button"
+            id="reset-rsvp-btn"
+            class="mt-5 font-sans text-[11px] uppercase tracking-editorial text-champagne underline underline-offset-4 hover:text-cream"
+          >
+            Update Response
+          </button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== VIEW 2: CUSTOMER DASHBOARD ==================== -->
-  <section id="viewCustomer" class="hidden py-10 px-4 sm:px-6 min-h-[75vh]">
-    <div class="max-w-3xl mx-auto">
-      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
-        <span class="text-xs font-semibold uppercase tracking-wider text-brand-700">Patient Portal</span>
-        <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">My Appointments & QR Pass</h2>
-        <p class="text-sm text-slate-500 mt-1">Enter your Email Address, Mobile Number, or Booking ID to view, reschedule, or cancel your appointment.</p>
+  <!-- =====================================================================
+       FOOTER & PORTFOLIO DEMO CONTROLS
+       ===================================================================== -->
+  <footer class="border-t border-champagne/20 bg-forest-dark py-12 px-6 text-center">
+    <p class="font-serif text-xl tracking-editorial text-champagne uppercase">LIAM &amp; MAYA</p>
+    <p class="mt-2 font-sans text-[11px] tracking-wideplus text-sage uppercase">October 24, 2027 &bull; Balesin Island Club</p>
 
-        <form onsubmit="handleCustomerLookup(event)" class="mt-5 flex flex-col sm:flex-row gap-3">
-          <input type="text" id="lookupInput" placeholder="e.g., juan@example.com or 09171234567" required
-            class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none" />
-          <button type="submit" id="lookupBtn"
-            class="bg-brand-600 hover:bg-brand-700 text-white font-medium px-6 py-3 rounded-xl text-sm transition shrink-0">
-            Find My Bookings
-          </button>
-        </form>
-
-        <div id="customerBookingsList" class="mt-6 space-y-4"></div>
-      </div>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+      <button
+        type="button"
+        id="replay-envelope-btn"
+        class="border border-champagne/40 px-4 py-2 font-sans text-[10px] uppercase tracking-editorial text-champagne hover:border-champagne hover:bg-champagne/10 transition-all rounded-sm"
+      >
+        Replay Opening Envelope
+      </button>
     </div>
-  </section>
 
-  <!-- ==================== VIEW 3: STAFF / ADMIN PORTAL & QR SCANNER ==================== -->
-  <section id="viewAdmin" class="hidden py-10 px-4 sm:px-6 min-h-[75vh]">
-    <div class="max-w-5xl mx-auto">
-      <!-- PIN Gate -->
-      <div id="adminPinGate" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-sm p-7 text-center">
-        <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center mx-auto mb-3 font-bold text-lg">
-          🔒
-        </div>
-        <h2 class="font-display text-xl font-bold text-slate-900">Admin Access</h2>
-        <p class="text-xs text-slate-500 mt-1">Enter your Admin PIN to manage appointments or scan patient QR codes.</p>
-        <form onsubmit="unlockAdmin(event)" class="mt-5 space-y-3">
-          <input type="password" id="adminPinInput" maxlength="6" inputmode="numeric" placeholder="••••" required
-            class="w-full text-center tracking-[0.5em] text-xl font-bold rounded-xl border border-slate-300 px-4 py-3 focus:border-brand-600 focus:outline-none" />
-          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-3 rounded-xl text-sm transition">
-            Unlock Admin Dashboard
-          </button>
-        </form>
-      </div>
-
-      <!-- Unlocked Admin Dashboard -->
-      <div id="adminDashboard" class="hidden space-y-6">
-        <!-- Top Controls -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-brand-700">Clinic Operations</span>
-              <h2 class="font-display text-2xl font-bold text-slate-900">Bookings & QR Check-In</h2>
-              <div class="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
-                <span class="text-slate-500">🕒 Last synced:</span>
-                <span id="lastSyncIndicator" class="font-semibold text-slate-900">Not synced yet</span>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="toggleQrScanner()" id="scanQrBtn"
-                class="bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition">
-                📷 Scan Patient QR
-              </button>
-              <button type="button" onclick="openSettingsModal()"
-                class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition">
-                ⚙️ Settings
-              </button>
-              <button type="button" onclick="manualSyncAdminBookings()" id="syncNowBtn"
-                class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition">
-                ↻ Sync now
-              </button>
-              <button type="button" onclick="window.print()"
-                class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition">
-                🖨 Print Report
-              </button>
-            </div>
-          </div>
-
-          <!-- QR Scanner Box -->
-          <div id="qrScannerContainer" class="hidden mt-5 p-4 bg-slate-50 rounded-2xl border border-slate-200">
-            <div class="flex items-center justify-between mb-2">
-              <p class="text-sm font-semibold text-slate-800">Point the Camera at the Patient's QR Code</p>
-              <button type="button" onclick="stopQrScanner()" class="text-xs text-rose-600 font-medium">Close Scanner</button>
-            </div>
-            <div id="qrReader" class="max-w-sm mx-auto rounded-xl overflow-hidden"></div>
-            <div class="mt-3 flex gap-2 max-w-sm mx-auto">
-              <input type="text" id="manualQrInput" placeholder="Or enter Booking ID (e.g. DC-2026-1234)"
-                class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
-              <button type="button" onclick="processCheckIn(document.getElementById('manualQrInput').value)"
-                class="bg-emerald-600 text-white text-xs font-medium px-4 py-2 rounded-xl">
-                Check-In
-              </button>
-            </div>
-          </div>
-
-          <!-- Search & Filter Controls -->
-          <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input type="text" id="adminSearchInput" oninput="renderAdminTable()" placeholder="Search patient name (e.g. Juan), phone, ID..."
-              class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none" />
-            <input type="date" id="adminDateFilter" onchange="renderAdminTable()"
-              class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none" />
-            <select id="adminStatusFilter" onchange="renderAdminTable()"
-              class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-brand-600 focus:outline-none">
-              <option value="ALL">All Statuses</option>
-              <option value="Pending">Pending</option>
-              <option value="Confirmed">Confirmed</option>
-              <option value="Completed">Completed</option>
-              <option value="Cancelled">Cancelled</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Printable Report Table -->
-        <div id="printableReport" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
-          <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-            <h3 class="font-display font-bold text-slate-900">Dental Clinic — Appointment Schedule</h3>
-            <span id="adminCountBadge" class="text-xs font-medium text-slate-500">0 bookings</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
-                  <th class="py-3 px-4">Booking ID</th>
-                  <th class="py-3 px-4">Patient</th>
-                  <th class="py-3 px-4">Service</th>
-                  <th class="py-3 px-4">Schedule</th>
-                  <th class="py-3 px-4">Status</th>
-                </tr>
-              </thead>
-              <tbody id="adminTableBody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== BOOKING CONFIRMATION + QR MODAL ==================== -->
-  <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 text-center">
-      <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3 border border-emerald-100">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-        </svg>
-      </div>
-      <h3 class="font-display text-xl font-bold text-slate-900">Appointment Request Received</h3>
-      <p class="text-xs text-slate-500 mt-1">
-        Thank you, <span id="confName" class="font-semibold text-slate-800"></span>! Please present this QR code upon arriving at the clinic.
+    <div class="mt-8 pt-6 border-t border-champagne/15">
+      <p class="font-sans text-[10px] uppercase tracking-editorial text-sage">
+        Designed and Developed by <span class="text-champagne font-medium">Zitro Digital</span>
       </p>
-
-      <!-- QR Code Container -->
-      <div class="mt-4 flex flex-col items-center justify-center bg-white p-3 rounded-2xl border border-slate-200 w-fit mx-auto">
-        <div id="modalQrCode"></div>
-        <span id="confBookingId" class="mt-2 text-xs font-mono font-bold text-brand-700"></span>
-      </div>
-
-      <div class="mt-4 bg-slate-50 rounded-2xl p-3.5 text-left text-xs space-y-1.5 border border-slate-200/70">
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-500">Service:</span>
-          <span id="confService" class="font-medium text-slate-900 text-right"></span>
-        </div>
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-500">Schedule:</span>
-          <span id="confSchedule" class="font-medium text-brand-700 text-right"></span>
-        </div>
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-500">Mobile:</span>
-          <span id="confPhone" class="font-medium text-slate-900 text-right"></span>
-        </div>
-      </div>
-
-      <div class="mt-5 grid grid-cols-2 gap-2.5">
-        <button type="button" onclick="closeModal(); switchView('customer');"
-          class="bg-brand-50 hover:bg-brand-100 text-brand-700 font-medium py-2.5 rounded-xl transition text-xs">
-          Manage Booking
-        </button>
-        <button type="button" onclick="closeModal()"
-          class="bg-slate-900 hover:bg-slate-800 text-white font-medium py-2.5 rounded-xl transition text-xs">
-          Done
-        </button>
-      </div>
     </div>
-  </div>
-
-  <!-- ==================== RESCHEDULE MODAL ==================== -->
-  <div id="rescheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
-      <h3 class="font-display text-xl font-bold text-slate-900">Reschedule Appointment</h3>
-      <p class="text-xs text-slate-500 mt-1">Booking ID: <span id="reschedBookingIdLabel" class="font-mono font-semibold text-brand-700"></span></p>
-
-      <form onsubmit="submitReschedule(event)" class="mt-4 space-y-4">
-        <input type="hidden" id="reschedBookingId" />
-        <div>
-          <label class="block text-xs font-medium text-slate-700 mb-1">New Date</label>
-          <input type="date" id="reschedDate" onchange="loadReschedSlots()" required
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-700 mb-1">New Available Time</label>
-          <select id="reschedTime" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white"></select>
-        </div>
-        <div class="flex gap-2 pt-2">
-          <button type="button" onclick="closeReschedModal()" class="flex-1 bg-slate-100 text-slate-700 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
-          <button type="submit" id="reschedSubmitBtn" class="flex-1 bg-brand-600 text-white py-2.5 rounded-xl text-sm font-medium">Save New Slot</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== ADMIN SECURITY SETTINGS MODAL ==================== -->
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-700">Security Controls</span>
-          <h3 class="font-display text-xl font-bold text-slate-900">Admin Settings</h3>
-        </div>
-        <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold px-2">✕</button>
-      </div>
-
-      <!-- Step 1: Unlock Settings (if password is already set) -->
-      <form id="settingsUnlockForm" onsubmit="verifySettingsAccess(event)" class="hidden mt-5 space-y-4">
-        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-          This section is password-protected. Enter your <strong>Settings Password</strong> to continue.
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-700 mb-1">Settings Password</label>
-          <input type="text" id="settingsUnlockInput" autocomplete="off" placeholder="Enter Settings Password..." required
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-brand-600 focus:outline-none" />
-        </div>
-        <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeSettingsModal()" class="flex-1 bg-slate-100 text-slate-700 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
-          <button type="submit" id="settingsUnlockBtn" class="flex-1 bg-slate-900 text-white py-2.5 rounded-xl text-sm font-medium">Unlock Settings</button>
-        </div>
-      </form>
-
-      <!-- Step 2: Set/Update Settings Password (2x visible) & Change Admin PIN (2x visible) -->
-      <form id="settingsEditorForm" onsubmit="saveSecuritySettings(event)" class="hidden mt-5 space-y-5">
-        <div id="firstTimeSetupBanner" class="hidden p-3.5 rounded-2xl bg-brand-50 border border-brand-200 text-xs text-brand-900">
-          <strong>First-Time Setup:</strong> Create a Settings Password below (entered twice and visible so you can verify accuracy) to protect PIN changes.
-        </div>
-
-        <!-- Settings Password Section -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-700" id="settingsPassSectionTitle">Set Settings Password</p>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1" id="newSettingsPassLabel">New Settings Password (Visible)</label>
-            <input type="text" id="newSettingsPass" autocomplete="off" placeholder="Minimum 4 characters"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono focus:border-brand-600 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Confirm Settings Password (Type Again)</label>
-            <input type="text" id="confirmSettingsPass" autocomplete="off" placeholder="Re-enter Settings Password"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono focus:border-brand-600 focus:outline-none" />
-          </div>
-        </div>
-
-        <!-- Admin PIN Section -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-700">Change Admin PIN Code</p>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">New Admin PIN (4–6 Digits, Visible)</label>
-            <input type="text" id="newAdminPinInput" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="e.g., 5678"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono tracking-widest focus:border-brand-600 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Confirm New Admin PIN (Type Again)</label>
-            <input type="text" id="confirmAdminPinInput" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Re-enter New Admin PIN"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono tracking-widest focus:border-brand-600 focus:outline-none" />
-          </div>
-        </div>
-
-        <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeSettingsModal()" class="flex-1 bg-slate-100 text-slate-700 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
-          <button type="submit" id="saveSettingsBtn" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-2.5 rounded-xl text-sm font-medium">Save Changes</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-200/80 bg-white py-8 px-4 sm:px-6 text-center text-xs text-slate-500">
-    <p class="font-medium text-slate-700">Dental Clinic · Mon – Sat, 9:00 AM – 6:00 PM</p>
-    <p class="mt-1">Questions? Call or text 0917-123-4567</p>
   </footer>
 
-  <script>
-    // REPLACE WITH YOUR DEPLOYED GOOGLE APPS SCRIPT V2 WEB APP URL
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwb6i-TZYDGQmoP8xBJqiI5zdq_kWh_vGVBxHyVChwqudZfWFob-nctj5c3GZ0TEbCDdw/exec";
+  <!-- =====================================================================
+       MODAL: VENUE MAP & DIRECTIONS
+       ===================================================================== -->
+  <div id="map-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-forest-dark border border-champagne/50 max-w-lg w-full p-6 sm:p-8 rounded-sm relative shadow-2xl">
+      <button
+        type="button"
+        onclick="toggleMapModal(false)"
+        aria-label="Close Map Modal"
+        class="absolute top-4 right-4 text-champagne hover:text-cream p-2"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <h3 class="font-serif text-2xl tracking-editorial text-champagne uppercase">BALESIN ISLAND</h3>
+      <p class="mt-1 font-sans text-xs text-sage">Lamon Bay, Polillo, Quezon Province</p>
+      <div class="mt-5 w-full h-56 bg-forest border border-champagne/30 rounded-sm overflow-hidden">
+        <iframe
+          title="Balesin Island Map"
+          class="w-full h-full border-0 opacity-90"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Balesin+Island,+Polillo,+Quezon&output=embed"
+        ></iframe>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <a
+          href="https://maps.google.com/?q=Balesin+Island,+Polillo,+Quezon"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="border border-champagne px-5 py-2.5 font-sans text-xs uppercase tracking-wideplus text-champagne hover:bg-champagne hover:text-forest-dark transition-all rounded-sm"
+        >
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
 
-    const DEFAULT_SLOTS = [
-      "9:00 AM", "10:00 AM", "11:00 AM",
-      "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"
+  <!-- =====================================================================
+       JAVASCRIPT: ENVELOPE ANIMATION, COUNTDOWN, DYNAMIC GRIDS & RSVP
+       ===================================================================== -->
+  <script>
+    const RSVP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDjdSZcWQsw9dYsLfCVF-zkzVgUin7xaWlpB_0IQHnVyml201VobDK3oHxT1utcsHVQw/exec";
+
+    // 1. SIGNATURE ENVELOPE / POUCH GATE LOGIC
+    const envelopeGate = document.getElementById('envelope-gate');
+    const envelopeWrapper = document.getElementById('envelope-wrapper');
+    const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+    const skipEnvelopeBtn = document.getElementById('skip-envelope-btn');
+    const replayEnvelopeBtn = document.getElementById('replay-envelope-btn');
+
+    function openInvitationSequence() {
+      if (envelopeWrapper.classList.contains('is-open')) return;
+      envelopeWrapper.classList.add('is-open');
+      setTimeout(() => {
+        envelopeGate.classList.add('gate-hidden');
+      }, 1450);
+    }
+
+    openEnvelopeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInvitationSequence();
+    });
+
+    envelopeWrapper.addEventListener('click', openInvitationSequence);
+    envelopeWrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openInvitationSequence();
+      }
+    });
+
+    skipEnvelopeBtn.addEventListener('click', () => {
+      envelopeGate.classList.add('gate-hidden');
+    });
+
+    replayEnvelopeBtn.addEventListener('click', () => {
+      envelopeWrapper.classList.remove('is-open');
+      envelopeGate.classList.remove('gate-hidden');
+    });
+
+    // 2. MOBILE NAVIGATION DRAWER
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 3. SIGNATURE LIVE COUNTDOWN TIMER (Target: October 24, 2027 17:00)
+    const targetWeddingDate = new Date('2027-10-24T17:00:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetWeddingDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. WEDDING PARTY DATA & RENDERING (8 Circular Photo Slots)
+    const weddingParty = [
+      { role: 'MAID OF HONOUR', name: 'DEANDRA MEDORI', file: './images/party-1.jpg' },
+      { role: 'BEST MAN', name: 'LUKE FOSTER', file: './images/party-2.jpg' },
+      { role: 'BRIDESMAID', name: 'JESSIE JOHNSTON', file: './images/party-3.jpg' },
+      { role: 'GROOMSMAN', name: 'GABRIEL FERRAROTTO', file: './images/party-4.jpg' },
+      { role: 'BRIDESMAID', name: 'QUINN MACMASTER', file: './images/party-5.jpg' },
+      { role: 'GROOMSMAN', name: 'MICHAEL HAGGARTY', file: './images/party-6.jpg' },
+      { role: 'BRIDESMAID', name: 'KLAIRE MCCALLUM', file: './images/party-7.jpg' },
+      { role: 'GROOMSMAN', name: 'GRAYSON RANDALL', file: './images/party-8.jpg' }
     ];
 
-    let deferredInstallPrompt = null;
-    let adminPinSession = "";
-    let hasSettingsPasswordFlag = false;
-    let verifiedSettingsPassSession = "";
-    let adminAllBookings = [];
-    let html5QrInstance = null;
-    let brandTapCount = 0;
-    let brandTapTimer = null;
-
-    // Reveal Admin tab only if ?mode=admin / #admin is in URL, or previously enabled on this clinic device
-    function checkAdminTabVisibility() {
-      const params = new URLSearchParams(window.location.search);
-      const isAdminUrl = params.get("mode") === "admin" || window.location.hash === "#admin";
-      if (isAdminUrl) {
-        localStorage.setItem("dc_admin_device", "true");
-      }
-      if (localStorage.getItem("dc_admin_device") === "true") {
-        document.getElementById("navAdminBtn").classList.remove("hidden");
-      }
-      if (isAdminUrl) {
-        switchView("admin");
-      }
-    }
-
-    // Hidden 5-tap gesture on the clinic logo/header to reveal Admin tab on any device
-    function handleBrandTap(e) {
-      e.preventDefault();
-      switchView("home");
-      brandTapCount++;
-      clearTimeout(brandTapTimer);
-      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1800);
-      if (brandTapCount >= 5) {
-        brandTapCount = 0;
-        const adminBtn = document.getElementById("navAdminBtn");
-        adminBtn.classList.remove("hidden");
-        localStorage.setItem("dc_admin_device", "true");
-        switchView("admin");
-      }
-    }
-
-    // ==================== PWA & OFFLINE SUPPORT ====================
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      const btn = document.getElementById("installAppBtn");
-      btn.classList.remove("hidden");
-      btn.classList.add("inline-flex");
-    });
-
-    async function triggerInstallApp() {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      document.getElementById("installAppBtn").classList.add("hidden");
-    }
-
-    function updateNetworkStatus() {
-      const banner = document.getElementById("offlineBanner");
-      if (!navigator.onLine) {
-        banner.classList.remove("hidden");
-      } else {
-        banner.classList.add("hidden");
-        syncOfflineQueue();
-      }
-    }
-    window.addEventListener("online", updateNetworkStatus);
-    window.addEventListener("offline", updateNetworkStatus);
-    updateNetworkStatus();
-    checkAdminTabVisibility();
-
-    async function syncOfflineQueue() {
-      const queue = JSON.parse(localStorage.getItem("mca_offline_queue") || "[]");
-      if (!queue.length || !isApiConfigured()) return;
-
-      const remaining = [];
-      for (const item of queue) {
-        try {
-          await fetch(GOOGLE_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(item)
-          });
-        } catch (err) {
-          remaining.push(item);
-        }
-      }
-      localStorage.setItem("mca_offline_queue", JSON.stringify(remaining));
-    }
-
-    function isApiConfigured() {
-      return GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT");
-    }
-
-    // ==================== NAVIGATION ====================
-    function switchView(view) {
-      document.getElementById("viewHome").classList.add("hidden");
-      document.getElementById("viewCustomer").classList.add("hidden");
-      document.getElementById("viewAdmin").classList.add("hidden");
-
-      ["navHomeBtn", "navCustomerBtn", "navAdminBtn"].forEach(id => {
-        const el = document.getElementById(id);
-        el.classList.remove("bg-brand-50", "text-brand-700");
-        el.classList.add("text-slate-600");
-      });
-
-      if (view === "home") {
-        document.getElementById("viewHome").classList.remove("hidden");
-        document.getElementById("navHomeBtn").classList.add("bg-brand-50", "text-brand-700");
-      } else if (view === "customer") {
-        document.getElementById("viewCustomer").classList.remove("hidden");
-        document.getElementById("navCustomerBtn").classList.add("bg-brand-50", "text-brand-700");
-        const savedQuery = localStorage.getItem("mca_last_lookup");
-        if (savedQuery && !document.getElementById("lookupInput").value) {
-          document.getElementById("lookupInput").value = savedQuery;
-          fetchCustomerBookings(savedQuery);
-        }
-      } else if (view === "admin") {
-        document.getElementById("viewAdmin").classList.remove("hidden");
-        document.getElementById("navAdminBtn").classList.add("bg-brand-50", "text-brand-700");
-        updateLastSyncedIndicator();
-      }
-    }
-
-    // ==================== SLOT AVAILABILITY & FULLY BOOKED PREVENTION ====================
-    const dateInput = document.getElementById("preferredDate");
-    const today = new Date().toISOString().split("T")[0];
-    dateInput.setAttribute("min", today);
-    dateInput.value = today;
-
-    dateInput.addEventListener("change", () => loadAvailableSlots(dateInput.value, "preferredTime", "slotStatusBadge"));
-    loadAvailableSlots(today, "preferredTime", "slotStatusBadge");
-
-    async function loadAvailableSlots(dateStr, selectId, badgeId) {
-      const selectEl = document.getElementById(selectId);
-      const badgeEl = badgeId ? document.getElementById(badgeId) : null;
-
-      selectEl.innerHTML = `<option value="" disabled selected>Loading available slots...</option>`;
-      if (badgeEl) badgeEl.textContent = "Checking availability...";
-
-      let available = [...DEFAULT_SLOTS];
-
-      if (isApiConfigured() && navigator.onLine) {
-        try {
-          const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=slots&date=${encodeURIComponent(dateStr)}`);
-          const data = await res.json();
-          if (data.status === "success" && Array.isArray(data.availableSlots)) {
-            available = data.availableSlots;
-          }
-        } catch (err) {
-          console.warn("Slot fetch fallback:", err);
-        }
-      }
-
-      selectEl.innerHTML = "";
-      if (available.length === 0) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.disabled = true;
-        opt.selected = true;
-        opt.textContent = "Fully booked on this date — pick another date";
-        selectEl.appendChild(opt);
-        if (badgeEl) {
-          badgeEl.textContent = "0 slots left";
-          badgeEl.className = "text-[11px] font-medium text-rose-600";
-        }
-        return;
-      }
-
-      const placeholder = document.createElement("option");
-      placeholder.value = "";
-      placeholder.disabled = true;
-      placeholder.selected = true;
-      placeholder.textContent = "Select available time...";
-      selectEl.appendChild(placeholder);
-
-      available.forEach(slot => {
-        const opt = document.createElement("option");
-        opt.value = slot;
-        opt.textContent = slot;
-        selectEl.appendChild(opt);
-      });
-
-      if (badgeEl) {
-        badgeEl.textContent = `${available.length} slots open`;
-        badgeEl.className = "text-[11px] font-medium text-emerald-600";
-      }
-    }
-
-    function selectService(serviceValue, cardElement) {
-      document.querySelectorAll(".service-card").forEach(el => el.classList.remove("selected"));
-      cardElement.classList.add("selected");
-      document.getElementById("service").value = serviceValue;
-      document.getElementById("book").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    // ==================== BOOKING SUBMISSION ====================
-    document.getElementById("bookingForm").addEventListener("submit", async function(e) {
-      e.preventDefault();
-
-      const submitBtn = document.getElementById("submitBtn");
-      const btnText = document.getElementById("btnText");
-      const btnSpinner = document.getElementById("btnSpinner");
-
-      const payload = {
-        action: "create",
-        fullName: document.getElementById("fullName").value.trim(),
-        mobileNumber: document.getElementById("mobileNumber").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        service: document.getElementById("service").value,
-        preferredDate: document.getElementById("preferredDate").value,
-        preferredTime: document.getElementById("preferredTime").value,
-        message: document.getElementById("message").value.trim()
-      };
-
-      submitBtn.disabled = true;
-      btnText.textContent = "Securing your slot...";
-      btnSpinner.classList.remove("hidden");
-
-      try {
-        let bookingResult = null;
-
-        if (isApiConfigured() && navigator.onLine) {
-          const response = await fetch(GOOGLE_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          });
-          const resJson = await response.json();
-
-          if (resJson.status !== "success") {
-            alert(resJson.message || "Unable to save your booking. Please try again.");
-            loadAvailableSlots(payload.preferredDate, "preferredTime", "slotStatusBadge");
-            return;
-          }
-          bookingResult = resJson.booking;
-        } else {
-          // Offline fallback + local queue
-          const offlineId = "DC-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
-          bookingResult = { ...payload, bookingId: offlineId, status: "Pending (Offline)" };
-          const queue = JSON.parse(localStorage.getItem("mca_offline_queue") || "[]");
-          queue.push(payload);
-          localStorage.setItem("mca_offline_queue", JSON.stringify(queue));
-        }
-
-        // Save locally for instant Customer Dashboard access
-        saveLocalBooking(bookingResult);
-        localStorage.setItem("mca_last_lookup", payload.email || payload.mobileNumber);
-
-        showConfirmationWithQr(bookingResult);
-
-        this.reset();
-        dateInput.value = today;
-        document.querySelectorAll(".service-card").forEach(el => el.classList.remove("selected"));
-        loadAvailableSlots(today, "preferredTime", "slotStatusBadge");
-      } catch (err) {
-        alert("Connection error. Please try again or call 0917-123-4567.");
-      } finally {
-        submitBtn.disabled = false;
-        btnText.textContent = "Confirm Appointment Request";
-        btnSpinner.classList.add("hidden");
-      }
-    });
-
-    function showConfirmationWithQr(booking) {
-      document.getElementById("confName").textContent = booking.fullName;
-      document.getElementById("confBookingId").textContent = booking.bookingId;
-      document.getElementById("confService").textContent = booking.service;
-      document.getElementById("confSchedule").textContent = `${formatRegularDate(booking.preferredDate)} at ${formatRegularTime(booking.preferredTime)}`;
-      document.getElementById("confPhone").textContent = booking.mobileNumber;
-
-      const qrContainer = document.getElementById("modalQrCode");
-      qrContainer.innerHTML = "";
-      new QRCode(qrContainer, {
-        text: booking.bookingId,
-        width: 140,
-        height: 140,
-        colorDark: "#0f172a",
-        colorLight: "#ffffff"
-      });
-
-      const modal = document.getElementById("confirmationModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeModal() {
-      const modal = document.getElementById("confirmationModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function saveLocalBooking(booking) {
-      const existing = JSON.parse(localStorage.getItem("mca_my_bookings") || "[]");
-      const filtered = existing.filter(b => b.bookingId !== booking.bookingId);
-      filtered.unshift(booking);
-      localStorage.setItem("mca_my_bookings", JSON.stringify(filtered));
-    }
-
-    // ==================== CUSTOMER DASHBOARD (UPCOMING, RESCHEDULE, CANCEL, QR) ====================
-    function handleCustomerLookup(e) {
-      e.preventDefault();
-      const query = document.getElementById("lookupInput").value.trim();
-      if (!query) return;
-      localStorage.setItem("mca_last_lookup", query);
-      fetchCustomerBookings(query);
-    }
-
-    async function fetchCustomerBookings(query) {
-      const listEl = document.getElementById("customerBookingsList");
-      listEl.innerHTML = `<p class="text-sm text-slate-500">Searching for your appointments...</p>`;
-
-      let bookings = JSON.parse(localStorage.getItem("mca_my_bookings") || "[]");
-
-      if (isApiConfigured() && navigator.onLine) {
-        try {
-          const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=lookup&query=${encodeURIComponent(query)}`);
-          const data = await res.json();
-          if (data.status === "success") {
-            bookings = data.bookings;
-          }
-        } catch (err) {
-          console.warn("Lookup offline fallback:", err);
-        }
-      }
-
-      if (!bookings.length) {
-        listEl.innerHTML = `<div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-600">No appointments found for <strong>${escapeHtml(query)}</strong>.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = bookings.map((b, idx) => {
-        const isCancelled = b.status === "Cancelled";
-        const isCompleted = b.status === "Completed";
-        const badgeColor = isCancelled
-          ? "bg-rose-50 text-rose-700 border-rose-200"
-          : isCompleted
-          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-          : b.status === "Confirmed"
-          ? "bg-brand-50 text-brand-700 border-brand-200"
-          : "bg-amber-50 text-amber-700 border-amber-200";
-
-        return `
-          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-mono text-xs font-bold text-brand-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200">${escapeHtml(b.bookingId)}</span>
-                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${badgeColor}">${escapeHtml(b.status)}</span>
-              </div>
-              <h3 class="font-display font-bold text-slate-900 text-base">${escapeHtml(b.service)}</h3>
-              <p class="text-sm text-slate-700">📅 <strong>${escapeHtml(formatRegularDate(b.preferredDate))}</strong> · ⏰ <strong>${escapeHtml(formatRegularTime(b.preferredTime))}</strong></p>
-              <p class="text-xs text-slate-500">Patient: ${escapeHtml(b.fullName)} (${escapeHtml(b.mobileNumber)})</p>
-
-              ${(!isCancelled && !isCompleted) ? `
-                <div class="pt-2 flex flex-wrap gap-2">
-                  <button type="button" onclick="openReschedModal('${escapeHtml(b.bookingId)}', '${escapeHtml(normalizeIsoDate(b.preferredDate))}')"
-                    class="bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 text-xs font-medium px-3.5 py-2 rounded-xl transition">
-                    Reschedule
-                  </button>
-                  <button type="button" onclick="cancelCustomerBooking('${escapeHtml(b.bookingId)}')"
-                    class="bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-medium px-3.5 py-2 rounded-xl transition">
-                    Cancel Appointment
-                  </button>
-                </div>
-              ` : ""}
-            </div>
-
-            <div class="flex flex-col items-center justify-center bg-white p-3 rounded-2xl border border-slate-200 shrink-0 self-start">
-              <div id="cust-qr-${idx}"></div>
-              <span class="text-[10px] text-slate-500 mt-1.5 font-medium">Staff Check-in QR</span>
-            </div>
+    const partyGrid = document.getElementById('wedding-party-grid');
+    weddingParty.forEach((person, idx) => {
+      const card = document.createElement('div');
+      card.className = 'group flex flex-col items-center text-center';
+      card.innerHTML = `
+        <div class="photo-slot w-32 h-32 sm:w-40 sm:h-40 rounded-full shadow-lg">
+          <img
+            src="${person.file}"
+            alt="${person.name}"
+            class="party-photo"
+            onerror="this.style.display='none'"
+          />
+          <div class="slot-blueprint p-2">
+            <span class="font-serif text-xs text-champagne">Slot 0${idx + 1}</span>
+            <code class="mt-1 text-[9px] text-cream/90 font-mono break-all">${person.file.replace('./images/', '')}</code>
           </div>
-        `;
-      }).join("");
+        </div>
+        <span class="mt-5 font-sans text-[10px] tracking-editorial text-sage uppercase">${person.role}</span>
+        <h3 class="mt-1.5 font-serif text-base sm:text-lg tracking-wideplus text-champagne uppercase leading-snug max-w-[160px]">
+          ${person.name}
+        </h3>
+      `;
+      partyGrid.appendChild(card);
+    });
 
-      bookings.forEach((b, idx) => {
-        const target = document.getElementById(`cust-qr-${idx}`);
-        if (target) {
-          new QRCode(target, {
-            text: b.bookingId,
-            width: 96,
-            height: 96,
-            colorDark: "#0f172a",
-            colorLight: "#ffffff"
-          });
-        }
-      });
-    }
+    // 5. INTERACTIVE DRESS CODE PALETTE SWATCHES
+    const paletteSwatches = [
+      { name: 'Midnight Black', hex: '#080908', tip: 'Timeless formal tuxedos, tailored suits, or sleek evening gowns.' },
+      { name: 'Deep Navy', hex: '#1E325C', tip: 'A rich alternative to black for structured suits or velvet cocktail dresses.' },
+      { name: 'Slate Gray', hex: '#7D7F82', tip: 'Understated modern neutral—works effortlessly in linen or wool blends.' },
+      { name: 'Warm Taupe', hex: '#B39D8D', tip: 'Soft earthy elegance ideal for midi dresses, ties, and silk blouses.' },
+      { name: 'Soft Peach', hex: '#EBBBA0', tip: 'Warm golden-hour tone suited for flowing chiffon or satin silhouettes.' },
+      { name: 'Terracotta', hex: '#B57641', tip: 'Rich desert clay accent—gorgeous for statement gowns or pocket squares.' },
+      { name: 'Dusty Burgundy', hex: '#94474B', tip: 'Romantic autumn berry shade that pairs seamlessly with forest green.' },
+      { name: 'Sage Olive', hex: '#787A68', tip: 'Organic botanical hue that harmonizes with the venue atmosphere.' }
+    ];
 
-    function openReschedModal(bookingId, currentDate) {
-      document.getElementById("reschedBookingId").value = bookingId;
-      document.getElementById("reschedBookingIdLabel").textContent = bookingId;
-      const dInput = document.getElementById("reschedDate");
-      dInput.setAttribute("min", today);
-      const cleanDate = normalizeIsoDate(currentDate);
-      dInput.value = cleanDate >= today ? cleanDate : today;
-      loadAvailableSlots(dInput.value, "reschedTime", null);
+    const swatchContainer = document.getElementById('swatch-container');
+    const swatchDot = document.getElementById('swatch-dot');
+    const swatchTitle = document.getElementById('swatch-title');
+    const swatchDesc = document.getElementById('swatch-desc');
 
-      const modal = document.getElementById("rescheduleModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
+    paletteSwatches.forEach((swatch, index) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.ariaLabel = swatch.name;
+      btn.className = 'w-12 h-12 sm:w-16 sm:h-16 rounded-full shadow-lg border-2 border-transparent hover:scale-110 focus:scale-110 focus:border-champagne transition-all duration-300 focus:outline-none';
+      btn.style.backgroundColor = swatch.hex;
 
-    function loadReschedSlots() {
-      const d = document.getElementById("reschedDate").value;
-      loadAvailableSlots(d, "reschedTime", null);
-    }
-
-    function closeReschedModal() {
-      const modal = document.getElementById("rescheduleModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    async function submitReschedule(e) {
-      e.preventDefault();
-      const btn = document.getElementById("reschedSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "Updating...";
-
-      const payload = {
-        action: "reschedule",
-        bookingId: document.getElementById("reschedBookingId").value,
-        preferredDate: document.getElementById("reschedDate").value,
-        preferredTime: document.getElementById("reschedTime").value
+      const activateSwatch = () => {
+        document.querySelectorAll('#swatch-container button').forEach(b => b.classList.remove('border-champagne', 'ring-2', 'ring-champagne/40'));
+        btn.classList.add('border-champagne', 'ring-2', 'ring-champagne/40');
+        swatchDot.style.backgroundColor = swatch.hex;
+        swatchTitle.textContent = swatch.name;
+        swatchDesc.textContent = swatch.tip;
       };
 
-      try {
-        const res = await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        alert(data.message);
-        if (data.status === "success") {
-          closeReschedModal();
-          const q = document.getElementById("lookupInput").value.trim();
-          if (q) fetchCustomerBookings(q);
-          loadAvailableSlots(dateInput.value, "preferredTime", "slotStatusBadge");
-        }
-      } catch (err) {
-        alert("Unable to reschedule while offline. Please connect to the internet and try again.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Save New Slot";
+      btn.addEventListener('click', activateSwatch);
+      btn.addEventListener('mouseenter', activateSwatch);
+      swatchContainer.appendChild(btn);
+
+      if (index === 3) {
+        // Default active swatch: Warm Taupe
+        btn.classList.add('border-champagne', 'ring-2', 'ring-champagne/40');
       }
-    }
+    });
 
-    async function cancelCustomerBooking(bookingId) {
-      if (!confirm("Are you sure you want to cancel this appointment?")) return;
-
-      try {
-        const res = await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "cancel", bookingId: bookingId })
-        });
-        const data = await res.json();
-        alert(data.message);
-        const q = document.getElementById("lookupInput").value.trim();
-        if (q) fetchCustomerBookings(q);
-        loadAvailableSlots(dateInput.value, "preferredTime", "slotStatusBadge");
-      } catch (err) {
-        alert("An internet connection is required to cancel an appointment.");
-      }
-    }
-
-    // ==================== STAFF / ADMIN DASHBOARD & QR SCANNER ====================
-    function unlockAdmin(e) {
-      e.preventDefault();
-      const pin = document.getElementById("adminPinInput").value.trim();
-      if (!pin) return;
-      adminPinSession = pin;
-      loadAdminBookings(true);
-    }
-
-    async function loadAdminBookings(isInitialUnlock = false, isSilentAuto = false) {
-      if (!isApiConfigured()) {
-        if (!isSilentAuto) alert("Please configure GOOGLE_SCRIPT_URL in index.html first.");
-        return;
-      }
-
-      try {
-        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=admin&pin=${encodeURIComponent(adminPinSession)}`);
-        const data = await res.json();
-        if (data.status !== "success") {
-          if (!isSilentAuto) alert(data.message || "Invalid Admin PIN.");
-          adminPinSession = "";
-          return;
-        }
-
-        adminAllBookings = data.bookings || [];
-        hasSettingsPasswordFlag = Boolean(data.hasSettingsPassword);
-        updateLastSyncedIndicator(new Date().toISOString());
-        if (isInitialUnlock) {
-          document.getElementById("adminPinGate").classList.add("hidden");
-          document.getElementById("adminDashboard").classList.remove("hidden");
-        }
-        renderAdminTable();
-      } catch (err) {
-        if (!isSilentAuto) {
-          alert("Unable to load admin records. Please check your internet connection.");
-        }
-      }
-    }
-
-    function renderAdminTable() {
-      const search = document.getElementById("adminSearchInput").value.trim().toLowerCase();
-      const dateFilter = document.getElementById("adminDateFilter").value;
-      const statusFilter = document.getElementById("adminStatusFilter").value;
-
-      const filtered = adminAllBookings.filter(b => {
-        const matchesSearch = !search ||
-          b.fullName.toLowerCase().includes(search) ||
-          b.mobileNumber.toLowerCase().includes(search) ||
-          b.bookingId.toLowerCase().includes(search) ||
-          b.service.toLowerCase().includes(search);
-        const matchesDate = !dateFilter || normalizeIsoDate(b.preferredDate) === dateFilter;
-        const matchesStatus = statusFilter === "ALL" || b.status === statusFilter;
-        return matchesSearch && matchesDate && matchesStatus;
-      });
-
-      document.getElementById("adminCountBadge").textContent = `${filtered.length} booking(s)`;
-      const tbody = document.getElementById("adminTableBody");
-
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">No matching bookings found.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.slice().reverse().map(b => `
-        <tr class="hover:bg-slate-50/80">
-          <td class="py-3 px-4 font-mono text-xs font-semibold text-brand-700">${escapeHtml(b.bookingId)}</td>
-          <td class="py-3 px-4">
-            <div class="font-medium text-slate-900">${escapeHtml(b.fullName)}</div>
-            <div class="text-xs text-slate-500">${escapeHtml(b.mobileNumber)}</div>
-          </td>
-          <td class="py-3 px-4 text-xs text-slate-700">${escapeHtml(b.service)}</td>
-          <td class="py-3 px-4 text-xs">
-            <div class="font-medium text-slate-900">${escapeHtml(formatRegularDate(b.preferredDate))}</div>
-            <div class="text-slate-500">${escapeHtml(formatRegularTime(b.preferredTime))}</div>
-          </td>
-          <td class="py-3 px-4">
-            <select onchange="updateBookingStatus('${escapeHtml(b.bookingId)}', this.value)"
-              class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
-              ${["Pending", "Confirmed", "Completed", "Cancelled"].map(st =>
-                `<option value="${st}" ${b.status === st ? "selected" : ""}>${st}</option>`
-              ).join("")}
-            </select>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    async function updateBookingStatus(bookingId, newStatus) {
-      try {
-        const res = await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "status",
-            pin: adminPinSession,
-            bookingId: bookingId,
-            newStatus: newStatus
-          })
-        });
-        const data = await res.json();
-        if (data.status === "success") {
-          loadAdminBookings();
-        } else {
-          alert(data.message);
-        }
-      } catch (err) {
-        alert("Failed to update status.");
-      }
-    }
-
-    // ==================== QR CODE SCANNER (STAFF CHECK-IN) ====================
-    function toggleQrScanner() {
-      const container = document.getElementById("qrScannerContainer");
-      if (!container.classList.contains("hidden")) {
-        stopQrScanner();
-        return;
-      }
-      container.classList.remove("hidden");
-
-      if (window.Html5Qrcode) {
-        html5QrInstance = new Html5Qrcode("qrReader");
-        html5QrInstance.start(
-          { facingMode: "environment" },
-          { fps: 10, qrbox: { width: 220, height: 220 } },
-          (decodedText) => {
-            stopQrScanner();
-            processCheckIn(decodedText.trim());
-          }
-        ).catch(() => {});
-      }
-    }
-
-    function stopQrScanner() {
-      document.getElementById("qrScannerContainer").classList.add("hidden");
-      if (html5QrInstance) {
-        html5QrInstance.stop().catch(() => {});
-        html5QrInstance = null;
-      }
-    }
-
-    async function processCheckIn(bookingId) {
-      if (!bookingId) return;
-      try {
-        const res = await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "checkin",
-            pin: adminPinSession,
-            bookingId: bookingId
-          })
-        });
-        const data = await res.json();
-        if (data.status === "success") {
-          alert(`✅ ${data.message}\nPatient: ${data.booking.fullName}\nService: ${data.booking.service}`);
-          loadAdminBookings();
-        } else {
-          alert(`⚠️ ${data.message}`);
-        }
-      } catch (err) {
-        alert("Check-in error.");
-      }
-    }
-
-    // ==================== MANUAL SYNC & LAST SYNCED INDICATOR ====================
-    let lastSyncedAtIso = localStorage.getItem("dc_admin_last_synced_iso") || "";
-
-    function formatLastSyncedLabel(isoStr) {
-      if (!isoStr) return "Not synced yet";
-      const d = new Date(isoStr);
-      if (isNaN(d.getTime())) return "Not synced yet";
-
-      const now = new Date();
-      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const yesterdayStart = new Date(todayStart);
-      yesterdayStart.setDate(todayStart.getDate() - 1);
-      const targetDayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-
-      const timePart = d.toLocaleTimeString("en-US", {
-        hour: "numeric",
-        minute: "2-digit",
+    // 6. RSVP MODAL TRIGGER & GOOGLE SHEETS FORM SUBMISSION HANDLER
+    function formatReadableTimestamp(date = new Date()) {
+      return date.toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
         hour12: true
       });
-
-      if (targetDayStart.getTime() === todayStart.getTime()) {
-        return `Today, ${timePart}`;
-      }
-      if (targetDayStart.getTime() === yesterdayStart.getTime()) {
-        return `Yesterday, ${timePart}`;
-      }
-      const datePart = d.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric"
-      });
-      return `${datePart}, ${timePart}`;
     }
 
-    function updateLastSyncedIndicator(isoStr) {
-      if (isoStr) {
-        lastSyncedAtIso = isoStr;
-        localStorage.setItem("dc_admin_last_synced_iso", isoStr);
-      }
-      const el = document.getElementById("lastSyncIndicator");
-      if (el) {
-        el.textContent = formatLastSyncedLabel(lastSyncedAtIso);
-      }
+    function openRsvpModal() {
+      const rsvpSection = document.getElementById('rsvp-section');
+      rsvpSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('guest-name').focus();
+      }, 650);
     }
 
-    async function manualSyncAdminBookings() {
-      const btn = document.getElementById("syncNowBtn");
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "↻ Syncing...";
-      }
+    const rsvpForm = document.getElementById('inline-rsvp-form');
+    const rsvpConfirmation = document.getElementById('rsvp-confirmation');
+    const resetRsvpBtn = document.getElementById('reset-rsvp-btn');
+    const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
+    const rsvpError = document.getElementById('rsvp-error');
+
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      rsvpError.classList.add('hidden');
+      rsvpError.textContent = '';
+
+      const name = document.getElementById('guest-name').value.trim();
+      const email = document.getElementById('guest-email').value.trim();
+      const count = document.getElementById('guest-count').value;
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const notes = document.getElementById('guest-notes').value.trim();
+      const timestamp = formatReadableTimestamp(new Date());
+
+      const payload = {
+        client: "Liam & Maya",
+        timestamp,
+        Timestamp: timestamp,
+        name,
+        email,
+        guests: count,
+        attendance,
+        notes,
+        submittedAt: timestamp
+      };
+
+      rsvpSubmitBtn.disabled = true;
+      rsvpSubmitBtn.textContent = 'Sending RSVP...';
+
       try {
-        await loadAdminBookings(false, false);
+        await fetch(RSVP_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        document.getElementById('conf-name').textContent = name || 'Guest';
+        document.getElementById('conf-status').textContent =
+          attendance === 'Joyfully Accepts'
+            ? `Status: Joyfully Accepts (${count} ${count === '1' ? 'Guest' : 'Guests'})`
+            : 'Status: Regretfully Declines — You will be missed!';
+
+        rsvpForm.classList.add('hidden');
+        rsvpConfirmation.classList.remove('hidden');
+      } catch (err) {
+        rsvpError.textContent = 'Could not send RSVP right now. Please try again in a moment.';
+        rsvpError.classList.remove('hidden');
       } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "↻ Sync now";
-        }
+        rsvpSubmitBtn.disabled = false;
+        rsvpSubmitBtn.textContent = 'Confirm RSVP';
       }
-    }
+    });
 
-    // ==================== ADMIN SECURITY SETTINGS ====================
-    function openSettingsModal() {
-      const modal = document.getElementById("settingsModal");
-      const unlockForm = document.getElementById("settingsUnlockForm");
-      const editorForm = document.getElementById("settingsEditorForm");
-      const firstTimeBanner = document.getElementById("firstTimeSetupBanner");
-      const passTitle = document.getElementById("settingsPassSectionTitle");
-      const passLabel = document.getElementById("newSettingsPassLabel");
+    resetRsvpBtn.addEventListener('click', () => {
+      rsvpConfirmation.classList.add('hidden');
+      rsvpForm.classList.remove('hidden');
+    });
 
-      document.getElementById("settingsUnlockInput").value = "";
-      document.getElementById("newSettingsPass").value = "";
-      document.getElementById("confirmSettingsPass").value = "";
-      document.getElementById("newAdminPinInput").value = "";
-      document.getElementById("confirmAdminPinInput").value = "";
-      verifiedSettingsPassSession = "";
-
-      if (hasSettingsPasswordFlag) {
-        unlockForm.classList.remove("hidden");
-        editorForm.classList.add("hidden");
+    // 7. VENUE MAP MODAL
+    function toggleMapModal(show) {
+      const modal = document.getElementById('map-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
       } else {
-        unlockForm.classList.add("hidden");
-        editorForm.classList.remove("hidden");
-        firstTimeBanner.classList.remove("hidden");
-        passTitle.textContent = "Create Settings Password (Required)";
-        passLabel.textContent = "New Settings Password (Visible)";
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
       }
-
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
     }
 
-    function closeSettingsModal() {
-      const modal = document.getElementById("settingsModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    async function verifySettingsAccess(e) {
-      e.preventDefault();
-      const btn = document.getElementById("settingsUnlockBtn");
-      const enteredPass = document.getElementById("settingsUnlockInput").value.trim();
-      if (!enteredPass) return;
-
-      btn.disabled = true;
-      btn.textContent = "Verifying...";
-
-      try {
-        const res = await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "verifySettings",
-            pin: adminPinSession,
-            password: enteredPass
-          })
-        });
-        const data = await res.json();
-        if (data.status === "success") {
-          verifiedSettingsPassSession = enteredPass;
-          document.getElementById("settingsUnlockForm").classList.add("hidden");
-          document.getElementById("settingsEditorForm").classList.remove("hidden");
-          document.getElementById("firstTimeSetupBanner").classList.add("hidden");
-          document.getElementById("settingsPassSectionTitle").textContent = "Change Settings Password (Optional)";
-          document.getElementById("newSettingsPassLabel").textContent = "New Settings Password (Leave blank to keep current)";
-        } else {
-          alert(data.message || "Incorrect Settings Password.");
+    // 8. INTERSECTION OBSERVER FOR EDITORIAL SCROLL REVEALS
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
         }
-      } catch (err) {
-        alert("Connection error while verifying Settings Password.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Unlock Settings";
-      }
-    }
+      });
+    }, { threshold: 0.12 });
 
-    async function saveSecuritySettings(e) {
-      e.preventDefault();
-      const newSettingsPass = document.getElementById("newSettingsPass").value.trim();
-      const confirmSettingsPass = document.getElementById("confirmSettingsPass").value.trim();
-      const newPin = document.getElementById("newAdminPinInput").value.trim();
-      const confirmPin = document.getElementById("confirmAdminPinInput").value.trim();
-
-      if (!hasSettingsPasswordFlag && !newSettingsPass) {
-        alert("Please create a Settings Password first.");
-        return;
-      }
-
-      if (newSettingsPass || confirmSettingsPass) {
-        if (newSettingsPass.length < 4) {
-          alert("Settings Password must be at least 4 characters.");
-          return;
-        }
-        if (newSettingsPass !== confirmSettingsPass) {
-          alert("Settings Passwords do not match. Please check both fields.");
-          return;
-        }
-      }
-
-      if (newPin || confirmPin) {
-        if (!/^\d{4,6}$/.test(newPin)) {
-          alert("New Admin PIN must be 4 to 6 digits.");
-          return;
-        }
-        if (newPin !== confirmPin) {
-          alert("New Admin PINs do not match. Please check both fields.");
-          return;
-        }
-      }
-
-      if (!newSettingsPass && !newPin) {
-        alert("Please enter a new Settings Password or a new Admin PIN to save.");
-        return;
-      }
-
-      const btn = document.getElementById("saveSettingsBtn");
-      btn.disabled = true;
-      btn.textContent = "Saving...";
-
-      try {
-        const res = await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "updateSecurity",
-            pin: adminPinSession,
-            currentSettingsPassword: verifiedSettingsPassSession,
-            newSettingsPassword: newSettingsPass,
-            confirmSettingsPassword: confirmSettingsPass,
-            newPin: newPin,
-            confirmPin: confirmPin
-          })
-        });
-        const data = await res.json();
-        if (data.status === "success") {
-          if (data.updatedPin) {
-            adminPinSession = data.updatedPin;
-          }
-          hasSettingsPasswordFlag = true;
-          alert(data.message || "Security settings updated successfully.");
-          closeSettingsModal();
-        } else {
-          alert(data.message || "Failed to update security settings.");
-        }
-      } catch (err) {
-        alert("Connection error while saving security settings.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Save Changes";
-      }
-    }
-
-    // ==================== REGULAR DATE & TIME FORMATTERS ====================
-    function normalizeIsoDate(raw) {
-      const s = String(raw || "").replace(/^'/, "").trim();
-      if (!s) return "";
-      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-      const d = new Date(s);
-      if (!isNaN(d.getTime())) {
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        return `${y}-${m}-${day}`;
-      }
-      return s;
-    }
-
-    function formatRegularDate(raw) {
-      const iso = normalizeIsoDate(raw);
-      if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
-        const [y, m, d] = iso.split("-").map(Number);
-        const dt = new Date(y, m - 1, d);
-        return dt.toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-          year: "numeric"
-        });
-      }
-      return String(raw || "").replace(/^'/, "").trim();
-    }
-
-    function formatRegularTime(raw) {
-      const s = String(raw || "").replace(/^'/, "").trim();
-      if (!s) return "";
-      if (/^\d{1,2}:\d{2}\s?(AM|PM)$/i.test(s)) {
-        return s.toUpperCase();
-      }
-      if (s.includes("T")) {
-        const d = new Date(s);
-        if (!isNaN(d.getTime())) {
-          return d.toLocaleTimeString("en-US", {
-            hour: "numeric",
-            minute: "2-digit",
-            hour12: true
-          });
-        }
-      }
-      const hm = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
-      if (hm) {
-        let h = parseInt(hm[1], 10);
-        const min = hm[2];
-        const ampm = h >= 12 ? "PM" : "AM";
-        h = h % 12 || 12;
-        return `${h}:${min} ${ampm}`;
-      }
-      return s;
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
+    document.querySelectorAll('.reveal-section').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
